@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Quantum Cube v3 API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: estimations
+    description: Construction estimations
+  - name: vouchers
+    description: Expense vouchers
+  - name: payroll
+    description: Payroll ledger
+  - name: dashboard
+    description: Dashboard summaries
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,262 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /estimate:
+    post:
+      operationId: runEstimate
+      tags: [estimations]
+      summary: Run estimation calculation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EstimateInput"
+      responses:
+        "200":
+          description: Estimation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EstimateResult"
+
+  /estimations:
+    get:
+      operationId: listEstimations
+      tags: [estimations]
+      summary: List all estimations
+      responses:
+        "200":
+          description: List of estimations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Estimation"
+    post:
+      operationId: createEstimation
+      tags: [estimations]
+      summary: Create and save an estimation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EstimationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimation"
+
+  /estimations/{id}:
+    get:
+      operationId: getEstimation
+      tags: [estimations]
+      summary: Get a single estimation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Estimation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimation"
+
+  /estimations/{id}/approve:
+    post:
+      operationId: approveEstimation
+      tags: [estimations]
+      summary: Approve or reject an estimation (creator only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalInput"
+      responses:
+        "200":
+          description: Updated estimation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Estimation"
+
+  /vouchers:
+    get:
+      operationId: listVouchers
+      tags: [vouchers]
+      summary: List all vouchers
+      responses:
+        "200":
+          description: List of vouchers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Voucher"
+    post:
+      operationId: createVoucher
+      tags: [vouchers]
+      summary: Create a voucher record (after upload)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoucherInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Voucher"
+
+  /vouchers/{id}/approve:
+    post:
+      operationId: approveVoucher
+      tags: [vouchers]
+      summary: Approve or reject a voucher (creator only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalInput"
+      responses:
+        "200":
+          description: Updated voucher
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Voucher"
+
+
+  /payroll:
+    get:
+      operationId: listPayroll
+      tags: [payroll]
+      summary: List payroll entries
+      responses:
+        "200":
+          description: Payroll entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PayrollEntry"
+    post:
+      operationId: createPayrollEntry
+      tags: [payroll]
+      summary: Create payroll entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayrollInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayrollEntry"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +296,307 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    AuthResult:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/UserProfile"
+      required: [user]
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+      required: [id, email, displayName, role]
+
+    EstimateInput:
+      type: object
+      properties:
+        workType:
+          type: string
+          enum: [tiles, paint, gypsum]
+        area:
+          type: number
+        techSalary:
+          type: number
+        laborSalary:
+          type: number
+        transport:
+          type: number
+        food:
+          type: number
+        accommodation:
+          type: number
+        tools:
+          type: number
+        supervisor:
+          type: number
+        office:
+          type: number
+        depreciation:
+          type: number
+        retention:
+          type: number
+        gov:
+          type: number
+        materialCost:
+          type: number
+        margin:
+          type: number
+      required: [workType, area, techSalary, laborSalary, transport, food, accommodation, tools, supervisor, office, depreciation, retention, gov, materialCost, margin]
+
+    EstimateResult:
+      type: object
+      properties:
+        daysNeeded:
+          type: integer
+        totalPeople:
+          type: integer
+        laborCosts:
+          type: number
+        logisticsCosts:
+          type: number
+        indirectCosts:
+          type: number
+        toolsCosts:
+          type: number
+        materialsCost:
+          type: number
+        complianceCosts:
+          type: number
+        totalOutflow:
+          type: number
+        recommendedBid:
+          type: number
+        netYield:
+          type: number
+      required: [daysNeeded, totalPeople, laborCosts, logisticsCosts, indirectCosts, toolsCosts, materialsCost, complianceCosts, totalOutflow, recommendedBid, netYield]
+
+    EstimationInput:
+      type: object
+      properties:
+        projectTitle:
+          type: string
+        workType:
+          type: string
+          enum: [tiles, paint, gypsum]
+        area:
+          type: number
+        techSalary:
+          type: number
+        laborSalary:
+          type: number
+        transport:
+          type: number
+        food:
+          type: number
+        accommodation:
+          type: number
+        tools:
+          type: number
+        supervisor:
+          type: number
+        office:
+          type: number
+        depreciation:
+          type: number
+        retention:
+          type: number
+        gov:
+          type: number
+        materialCost:
+          type: number
+        margin:
+          type: number
+        daysNeeded:
+          type: integer
+        totalPeople:
+          type: integer
+        totalOutflow:
+          type: number
+        recommendedBid:
+          type: number
+        netYield:
+          type: number
+      required: [projectTitle, workType, area, techSalary, laborSalary, transport, food, accommodation, tools, supervisor, office, depreciation, retention, gov, materialCost, margin, daysNeeded, totalPeople, totalOutflow, recommendedBid, netYield]
+
+    Estimation:
+      type: object
+      properties:
+        id:
+          type: integer
+        projectTitle:
+          type: string
+        workType:
+          type: string
+        area:
+          type: number
+        totalOutflow:
+          type: number
+        recommendedBid:
+          type: number
+        netYield:
+          type: number
+        approvalState:
+          type: string
+        createdAt:
+          type: string
+        approvedAt:
+          type: ["string", "null"]
+        approvedByName:
+          type: ["string", "null"]
+      required: [id, projectTitle, workType, area, totalOutflow, recommendedBid, netYield, approvalState, createdAt]
+
+    ApprovalInput:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [approve, reject]
+        note:
+          type: ["string", "null"]
+      required: [action]
+
+    VoucherInput:
+      type: object
+      properties:
+        imageUrl:
+          type: string
+        expenseClass:
+          type: string
+        amount:
+          type: number
+        narrative:
+          type: ["string", "null"]
+        estimationId:
+          type: ["integer", "null"]
+      required: [imageUrl, expenseClass, amount]
+
+    Voucher:
+      type: object
+      properties:
+        id:
+          type: integer
+        imageUrl:
+          type: string
+        expenseClass:
+          type: string
+        amount:
+          type: number
+        narrative:
+          type: ["string", "null"]
+        approvalState:
+          type: string
+        estimationId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+        approvedAt:
+          type: ["string", "null"]
+        approvedByName:
+          type: ["string", "null"]
+      required: [id, imageUrl, expenseClass, amount, approvalState, createdAt]
+
+    UploadResult:
+      type: object
+      properties:
+        url:
+          type: string
+        publicId:
+          type: string
+      required: [url, publicId]
+
+    PayrollInput:
+      type: object
+      properties:
+        workerName:
+          type: string
+        roleDesignation:
+          type: string
+        dailyRate:
+          type: number
+        daysTracked:
+          type: number
+        estimationId:
+          type: ["integer", "null"]
+      required: [workerName, roleDesignation, dailyRate, daysTracked]
+
+    PayrollEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        workerName:
+          type: string
+        roleDesignation:
+          type: string
+        dailyRate:
+          type: number
+        daysTracked:
+          type: number
+        totalPayout:
+          type: number
+        approvalState:
+          type: string
+        estimationId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+      required: [id, workerName, roleDesignation, dailyRate, daysTracked, totalPayout, approvalState, createdAt]
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalEstimations:
+          type: integer
+        pendingEstimations:
+          type: integer
+        approvedEstimations:
+          type: integer
+        totalBidValue:
+          type: number
+        totalVouchers:
+          type: integer
+        pendingVouchers:
+          type: integer
+        totalVoucherAmount:
+          type: number
+        totalPayroll:
+          type: number
+        recentEstimations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Estimation"
+      required: [totalEstimations, pendingEstimations, approvedEstimations, totalBidValue, totalVouchers, pendingVouchers, totalVoucherAmount, totalPayroll, recentEstimations]
