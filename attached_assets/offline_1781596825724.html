@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Offline — Quantum Cube</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #0d1527 0%, #050914 60%, #020205 100%);
+      color: #f8fafc;
+      font-family: Inter, "Plus Jakarta Sans", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 380px;
+      text-align: center;
+      padding: 40px 24px;
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+    }
+    .icon { font-size: 40px; margin-bottom: 16px; }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #6366f1;
+      margin-bottom: 8px;
+    }
+    p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+    .retry {
+      margin-top: 24px;
+      display: inline-block;
+      padding: 10px 24px;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">⚡</div>
+    <h1>QUANTUM CUBE</h1>
+    <p>No network connection detected. Your cached data is still available — reconnect to sync new estimations and vouchers.</p>
+    <button class="retry" onclick="window.location.reload()">Retry Connection</button>
+  </div>
+</body>
+</html>

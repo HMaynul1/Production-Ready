@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Cube v3 — Riyadh Executive Control Suite</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Plus Jakarta Sans for premium UI, Tajawal for elegant Arabic typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['Tajawal', 'sans-serif'],
+            mono: ['"Share Tech Mono"', 'monospace']
+          },
+          colors: {
+            cyber: {
+              bg: '#020206',
+              bgLight: '#090a15',
+              card: 'rgba(8, 10, 22, 0.88)',
+              border: 'rgba(99, 102, 241, 0.15)',
+              borderHover: 'rgba(236, 72, 153, 0.4)',
+              primary: '#6366f1',
+              secondary: '#a855f7',
+              accent: '#ec4899',
+              success: '#ccff00',
+              cyan: '#06b6d4',
+              warning: '#eab308',
+              danger: '#f43f5e',
+              text0: '#f8fafc',
+              text1: '#e2e8f0',
+              text2: '#94a3b8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #020206;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 0% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .cyber-glow {
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+    .pulse-cyberpink {
+      animation: pulse-pink 2s infinite alternate;
+    }
+    @keyframes pulse-pink {
+      0% { box-shadow: 0 0 4px rgba(236, 72, 153, 0.3); border-color: rgba(236, 72, 153, 0.3); }
+      100% { box-shadow: 0 0 16px rgba(236, 72, 153, 0.6); border-color: rgba(236, 72, 153, 0.8); }
+    }
+    .tab-transition {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Arabic RTL support styling overlays */
+    [dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="font-sans text-cyber-text1 min-h-screen flex flex-col items-center p-0 m-0 overflow-y-scroll transition-all duration-300">
+
+  <!-- Mobile Outer Frame Capped at 440px -->
+  <div id="app-container" dir="ltr" class="w-full max-w-[440px] min-h-screen flex flex-col bg-cyber-bg border-x border-cyber-border shadow-2xl relative pb-24 transition-all duration-300">
+    
+    <!-- SYSTEM BAR & YUSRA LOCALIZATION SWITCH -->
+    <div class="bg-black/60 border-b border-cyber-border px-4 py-2 flex items-center justify-between text-[10px] tracking-widest font-mono text-cyber-text2">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-cyber-success animate-ping"></span>
+        <span id="telemetry-status-tag">CORE // SECURE_V3</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Yusra English / Arabic Selector -->
+        <button onclick="toggleLanguage()" class="bg-cyber-primary/10 hover:bg-cyber-primary/20 text-cyber-cyan border border-cyber-cyan/30 px-2 py-0.5 rounded flex items-center gap-1 transition-all">
+          <i data-lucide="languages" class="w-3 h-3"></i>
+          <span class="font-bold text-[9px] tracking-normal" id="lang-indicator">العربية (يسرى)</span>
+        </button>
+        <span id="header-clock" class="text-cyber-accent">08:59:00</span>
+      </div>
+    </div>
+
+    <!-- MAIN APP BAR -->
+    <header class="px-4 py-3.5 flex items-center justify-between border-b border-cyber-border bg-black/40 sticky top-0 backdrop-blur-md z-40">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyber-primary via-cyber-secondary to-cyber-accent p-[1px] shadow-lg shadow-cyber-primary/15">
+          <div class="w-full h-full bg-cyber-bg rounded-[11px] flex items-center justify-center relative">
+            <i data-lucide="box" class="w-5.5 h-5.5 text-cyber-text0 animate-pulse"></i>
+            <span class="absolute -bottom-1 -right-1 bg-cyber-success w-2.5 h-2.5 rounded-full border border-cyber-bg"></span>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-cyber-text0 font-extrabold text-base tracking-tight leading-none font-sans" id="app-title">QUANTUM CUBE</h1>
+          <p class="text-[9px] text-cyber-cyan uppercase tracking-widest mt-1 font-mono" id="app-subtitle">RIYADH OPERATION PORTAL v3.1</p>
+        </div>
+      </div>
+
+      <!-- Access Control Badge Button -->
+      <button onclick="openAccessControlOverlay()" class="flex items-center gap-1.5 bg-cyber-card border border-cyber-border hover:border-cyber-primary/50 transition-all px-2.5 py-1.5 rounded-xl">
+        <div class="relative flex">
+          <span class="absolute inline-flex h-2 w-2 rounded-full bg-cyber-accent opacity-75 animate-ping"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyber-accent"></span>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-cyber-text0 font-mono" id="nav-user-badge">SUBMITTER</span>
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyber-cyan"></i>
+      </button>
+    </header>
+
+    <!-- REAL DATABASE & API CLOUD CONNECTIONS STATUS -->
+    <div class="mx-4 mt-4 p-3 bg-gradient-to-r from-cyber-card to-cyber-bg border border-cyber-border rounded-2xl space-y-2">
+      <div class="flex items-center justify-between text-[11px]">
+        <div class="flex items-center gap-1.5 text-cyber-text1">
+          <i data-lucide="database" class="w-4 h-4 text-cyber-primary"></i>
+          <span class="font-bold uppercase tracking-wider font-mono">Neon Host Platform</span>
+        </div>
+        <span id="status-neon" class="text-cyber-success font-mono font-bold uppercase tracking-wider text-[10px]">Connected (Virtual)</span>
+      </div>
+      <div class="flex items-center justify-between text-[11px]">
+        <div class="flex items-center gap-1.5 text-cyber-text1">
+          <i data-lucide="image" class="w-4 h-4 text-cyber-accent"></i>
+          <span class="font-bold uppercase tracking-wider font-mono">Cloudinary Delivery</span>
+        </div>
+        <span id="status-cloudinary" class="text-cyber-success font-mono font-bold uppercase tracking-wider text-[10px]">Secure SDK Loaded</span>
+      </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <div class="px-4 mt-4">
+      <div class="grid grid-cols-3 gap-1 bg-black/50 border border-cyber-border p-1 rounded-2xl">
+        <button onclick="switchAppTab('estimator')" id="tab-estimator" class="tab-btn py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all flex flex-col items-center gap-1 text-cyber-text0 bg-cyber-primary/10 border border-cyber-primary/40">
+          <i data-lucide="calculator" class="w-4 h-4 text-cyber-primary"></i>
+          <span id="lbl-tab-estimator">Estimator</span>
+        </button>
+        <button onclick="switchAppTab('vouchers')" id="tab-vouchers" class="tab-btn py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all flex flex-col items-center gap-1 text-cyber-text2 hover:text-cyber-text0">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          <span id="lbl-tab-vouchers">Vouchers</span>
+        </button>
+        <button onclick="switchAppTab('creator')" id="tab-creator" class="tab-btn py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all flex flex-col items-center gap-1 text-cyber-text2 hover:text-cyber-text0 relative">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span id="lbl-tab-creator">Creator Panel</span>
+          <span id="tab-indicator-badge" class="absolute top-1.5 right-4 w-2 h-2 rounded-full bg-cyber-accent hidden"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- DISPLAY MAIN AREA -->
+    <main class="flex-1 px-4 py-4 space-y-4">
+      
+      <!-- ================= SCREEN 1: ESTIMATOR ================= -->
+      <section id="screen-estimator" class="space-y-4 tab-transition">
+        
+        <!-- Local Work scope Selection with Productivity Rate -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-3 flex items-center justify-between shadow-lg">
+          <span class="text-xs font-bold text-cyber-text2 uppercase tracking-widest font-mono" id="lbl-scope-title">WORK SCOPE TYPE</span>
+          <div class="flex gap-1">
+            <button onclick="setCalibratedWorkScope('tiles')" id="scope-tiles-btn" class="scope-btn px-3 py-1.5 rounded-xl text-[10px] uppercase font-bold border transition-all bg-cyber-primary border-cyber-primary text-cyber-text0">Tiles</button>
+            <button onclick="setCalibratedWorkScope('paint')" id="scope-paint-btn" class="scope-btn px-3 py-1.5 rounded-xl text-[10px] uppercase font-bold border border-cyber-border text-cyber-text2 transition-all">Paint</button>
+            <button onclick="setCalibratedWorkScope('gypsum')" id="scope-gypsum-btn" class="scope-btn px-3 py-1.5 rounded-xl text-[10px] uppercase font-bold border border-cyber-border text-cyber-text2 transition-all">Gypsum</button>
+          </div>
+        </div>
+
+        <!-- Inputs Parameters Deck -->
+        <div class="bg-cyber-card border border-cyber-border rounded-3xl p-4 relative overflow-hidden shadow-2xl">
+          <div class="absolute -right-10 -top-10 w-32 h-32 bg-cyber-primary/5 rounded-full blur-3xl"></div>
+          
+          <div class="flex items-center justify-between border-b border-cyber-border/40 pb-3.5 mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4.5 h-4.5 text-cyber-primary"></i>
+              <h2 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-metrics-title">METRIC PARAMETERS</h2>
+            </div>
+            <span class="text-[10px] text-cyber-cyan bg-cyber-cyan/10 px-2 py-0.5 rounded font-mono uppercase" id="out-rate-tag">12 SQM/DAY</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Surface area slider field -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-xs font-semibold text-cyber-text1" id="lbl-area-surface">Surface Area Size</span>
+                <span class="text-xs font-black text-cyber-primary font-mono" id="lbl-val-area">300 m²</span>
+              </div>
+              <input type="range" id="param-area" min="10" max="2500" step="10" value="300" oninput="runRiyadhCalculationEngine()" class="w-full accent-cyber-primary bg-black/60 h-2 rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[9px] text-cyber-text2 font-mono mt-1">
+                <span>10 m²</span>
+                <span>1,250 m²</span>
+                <span>2,500 m²</span>
+              </div>
+            </div>
+
+            <!-- Riyadh Heat Factor Multiplier (Immersive Riyadh Summer simulation) -->
+            <div class="bg-black/40 border border-cyber-border/40 rounded-xl p-3 space-y-2">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="thermometer" class="w-4 h-4 text-cyber-danger"></i>
+                  <span class="text-[11px] font-bold text-cyber-text1 uppercase tracking-wider" id="lbl-heat-index">Riyadh Heat Multiplier</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-cyber-danger" id="lbl-val-temperature">38°C (Standard)</span>
+              </div>
+              <input type="range" id="param-temperature" min="20" max="50" step="1" value="38" oninput="runRiyadhCalculationEngine()" class="w-full accent-cyber-danger bg-black/60 h-1.5 rounded-lg appearance-none cursor-pointer">
+              <p class="text-[9px] text-cyber-text2 leading-relaxed" id="lbl-heat-warn">Riyadh ambient temp reduces crew efficiency under intense summer conditions (&gt;40°C).</p>
+            </div>
+
+            <!-- Material SAR Cost & Core Margin Row -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-black/35 border border-cyber-border/50 p-2.5 rounded-xl">
+                <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-material-rate">Material Price (SAR/m²)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] text-cyber-text2 font-mono">SAR</span>
+                  <input type="number" id="param-material-cost" value="50" oninput="runRiyadhCalculationEngine()" class="w-full bg-transparent text-cyber-text0 font-mono text-xs font-bold focus:outline-none">
+                </div>
+              </div>
+
+              <div class="bg-black/35 border border-cyber-border/50 p-2.5 rounded-xl">
+                <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-target-margin">Target Profit Margin %</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] text-cyber-accent font-mono">%</span>
+                  <input type="number" id="param-margin" value="20" oninput="runRiyadhCalculationEngine()" class="w-full bg-transparent text-cyber-text0 font-mono text-xs font-bold focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- More Advanced Configurations Collapse trigger -->
+            <button onclick="toggleCalibratorAccordion()" class="w-full flex items-center justify-between text-[10px] uppercase font-bold tracking-wider text-cyber-cyan hover:text-cyber-text0 transition-colors py-1">
+              <span id="lbl-toggle-adv">Customize Operational Components</span>
+              <i data-lucide="chevron-down" id="adv-chevron" class="w-4 h-4 transition-transform duration-300"></i>
+            </button>
+
+            <!-- Operational Sub-Components Form (Collapsible) -->
+            <div id="collapsible-calibrator" class="hidden space-y-3 pt-3 border-t border-cyber-border/40">
+              
+              <!-- Crew Salary Rates -->
+              <div class="space-y-2">
+                <span class="text-[9px] uppercase font-black tracking-widest text-cyber-text2 block" id="lbl-crew-base">Crew Base Daily SAR rates</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-black/40 border border-cyber-border/30 p-2 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Technician Daily Rate</span>
+                    <input type="number" id="param-techSalary" value="190" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-2 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Laborer Daily Rate</span>
+                    <input type="number" id="param-laborSalary" value="120" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Site Logistics -->
+              <div class="space-y-2">
+                <span class="text-[9px] uppercase font-black tracking-widest text-cyber-text2 block" id="lbl-site-logistics">Daily logistics allowances / person</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Transport</span>
+                    <input type="number" id="param-transport" value="20" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Food Allowance</span>
+                    <input type="number" id="param-food" value="20" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Housing/Sqm</span>
+                    <input type="number" id="param-accommodation" value="30" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Capital tooling and office management overhead -->
+              <div class="space-y-2">
+                <span class="text-[9px] uppercase font-black tracking-widest text-cyber-text2 block" id="lbl-overhead-capt">Capital, Overhead, & Gov Compliance</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Tools Monthly</span>
+                    <input type="number" id="param-tools" value="500" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Supervisors/d</span>
+                    <input type="number" id="param-supervisor" value="70" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">HQ Office Fee</span>
+                    <input type="number" id="param-office" value="40" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Asset Deprec/d</span>
+                    <input type="number" id="param-depreciation" value="15" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Retention/sqm</span>
+                    <input type="number" id="param-retention" value="10" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                  <div class="bg-black/40 border border-cyber-border/30 p-1.5 rounded-lg">
+                    <span class="text-[8px] text-cyber-text2 block">Gov Compliance</span>
+                    <input type="number" id="param-gov" value="15" oninput="runRiyadhCalculationEngine()" class="bg-transparent font-mono text-xs text-cyber-text0 w-full focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ENGINE ANALYTICAL SCREEN REPORT -->
+        <div class="bg-gradient-to-br from-cyber-card to-black/90 border border-cyber-border rounded-3xl p-4 space-y-4 shadow-2xl relative">
+          
+          <div class="flex items-center justify-between border-b border-cyber-border/40 pb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="text-cyber-success w-4.5 h-4.5 animate-pulse"></i>
+              <h3 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-live-telemetry">LIVE SCALING METRICS</h3>
+            </div>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyber-success/15 border border-cyber-success/30 font-mono font-bold text-cyber-success uppercase" id="out-multiplier-alert">No Heat Penalty</span>
+          </div>
+
+          <!-- Dynamic Scaler Blocks -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-black/40 border border-cyber-border p-3 rounded-2xl flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyber-primary/10 flex items-center justify-center border border-cyber-primary/20">
+                <i data-lucide="users" class="w-4.5 h-4.5 text-cyber-primary"></i>
+              </div>
+              <div>
+                <span class="text-[8px] text-cyber-text2 block uppercase tracking-wider font-mono" id="lbl-allocated-crew">Allocated Crew</span>
+                <span class="text-base font-extrabold text-cyber-text0 font-mono" id="val-people-count">11 People</span>
+              </div>
+            </div>
+
+            <div class="bg-black/40 border border-cyber-border p-3 rounded-2xl flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyber-accent/10 flex items-center justify-center border border-cyber-accent/20">
+                <i data-lucide="calendar" class="w-4.5 h-4.5 text-cyber-accent"></i>
+              </div>
+              <div>
+                <span class="text-[8px] text-cyber-text2 block uppercase tracking-wider font-mono" id="lbl-days-needed">Days Needed</span>
+                <span class="text-base font-extrabold text-cyber-text0 font-mono" id="val-days-needed">25 Days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIQUE CYBERPUNK MULTI-COLORED ANIMATED CANVAS GRAPHIC -->
+          <div class="bg-black/55 border border-cyber-border rounded-2xl p-3 relative h-36 flex flex-col justify-end">
+            <div class="absolute top-2 left-3 flex items-center gap-1.5">
+              <div class="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-ping"></div>
+              <span class="text-[8px] font-mono tracking-widest uppercase text-cyber-text2" id="lbl-canvas-title">Resource Distribution Matrix</span>
+            </div>
+            
+            <!-- Custom Canvas visualization of the 6 cost categories -->
+            <canvas id="costVisualizerCanvas" class="w-full h-24 mb-1"></canvas>
+
+            <div class="flex justify-between items-center text-[7px] font-mono text-cyber-text2 border-t border-cyber-border/40 pt-1.5">
+              <span class="text-cyber-primary">PR (Payroll)</span>
+              <span class="text-cyber-secondary">LG (Logistics)</span>
+              <span class="text-cyber-accent">IO (Indirects)</span>
+              <span class="text-cyber-warning">TL (Tools)</span>
+              <span class="text-cyber-cyan">MT (Materials)</span>
+              <span class="text-cyber-success">CP (Compliance)</span>
+            </div>
+          </div>
+
+          <!-- Tabulated Numeric Breakdown -->
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-payroll">1. Direct Payroll Expense</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-labor">SAR 0.00</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-logistics">2. Site Logistics Expense</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-logistics">SAR 0.00</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-overhead">3. Indirect Overhead Expense</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-indirect">SAR 0.00</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-tooling">4. Tool Amortization Fee</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-tools">SAR 0.00</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-material">5. Raw Material Procurement</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-materials">SAR 0.00</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-cyber-border/10 pb-1">
+              <span class="text-cyber-text2 font-mono text-[10px]" id="lbl-cat-compliance">6. Compliance, Taxes & Fees</span>
+              <span class="font-mono text-cyber-text0 font-bold" id="val-breakdown-compliance">SAR 0.00</span>
+            </div>
+          </div>
+
+          <!-- Bottom Totals block -->
+          <div class="pt-2 space-y-3">
+            <div class="bg-black/55 rounded-xl border border-cyber-border p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[8px] text-cyber-text2 uppercase block font-mono" id="lbl-total-outflow">Total Aggregate Outflow</span>
+                <span class="text-lg font-bold text-cyber-text0 font-mono" id="val-outflow">SAR 0.00</span>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-cyber-danger/10 border border-cyber-danger/30 flex items-center justify-center">
+                <i data-lucide="trending-down" class="w-4 h-4 text-cyber-danger"></i>
+              </div>
+            </div>
+
+            <div class="bg-cyber-primary/10 rounded-xl border border-cyber-primary/40 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[8px] text-cyber-primary uppercase block font-bold font-mono" id="lbl-recommended-bid">Recommended Tender Bid</span>
+                <span class="text-xl font-black text-cyber-text0 font-mono" id="val-bid">SAR 0.00</span>
+              </div>
+              <span class="bg-cyber-primary/20 text-cyber-text0 border border-cyber-primary/40 text-[9px] px-2 py-0.5 rounded font-mono font-bold" id="val-margin-badge">+20%</span>
+            </div>
+
+            <div class="bg-cyber-success/10 rounded-xl border border-cyber-success/40 p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[8px] text-cyber-success uppercase block font-bold font-mono" id="lbl-projected-yield">Projected Net Yield</span>
+                <span class="text-lg font-black text-cyber-success font-mono" id="val-yield">SAR 0.00</span>
+              </div>
+              <i data-lucide="sparkles" class="w-5 h-5 text-cyber-success animate-pulse"></i>
+            </div>
+          </div>
+
+          <!-- Persistence action to Neon DB -->
+          <div class="pt-2 space-y-2">
+            <input type="text" id="param-project-slug" placeholder="PROJECT IDENTIFIER (e.g. TOWER-AL-FAISAL)" class="w-full bg-black/60 border border-cyber-border px-3.5 py-3 rounded-xl text-xs text-cyber-text0 placeholder-cyber-text2/70 focus:outline-none focus:border-cyber-primary font-mono uppercase tracking-wider">
+            
+            <button onclick="saveEstimationToNeonDB()" class="w-full bg-cyber-primary hover:bg-cyber-primary/80 text-cyber-text0 text-xs font-bold uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+              <i data-lucide="database" class="w-4 h-4"></i>
+              <span id="lbl-btn-persist">Commit Estimation to Neon DB</span>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SCREEN 2: VOUCHERS ================= -->
+      <section id="screen-vouchers" class="space-y-4 tab-transition hidden">
+        
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-4 space-y-4 relative overflow-hidden shadow-2xl">
+          <div class="absolute -right-8 -top-8 w-28 h-28 bg-cyber-accent/5 rounded-full blur-2xl"></div>
+
+          <div class="flex items-center justify-between border-b border-cyber-border/40 pb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="receipt" class="w-4.5 h-4.5 text-cyber-accent"></i>
+              <h2 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-voucher-module">Voucher Registration</h2>
+            </div>
+            <span class="text-[9px] bg-cyber-accent/10 px-2 py-0.5 rounded font-mono font-bold text-cyber-accent uppercase">CDN LINKED</span>
+          </div>
+
+          <!-- Associate project selection dropdown -->
+          <div>
+            <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-associate-est">Associate with Estimation</label>
+            <select id="vouch-link-select" class="w-full bg-black/60 border border-cyber-border rounded-xl px-3 py-3 text-xs text-cyber-text1 focus:outline-none focus:border-cyber-primary font-mono">
+              <option value="">Unlinked/General Project Allocation</option>
+              <!-- Dynamic options loaded -->
+            </select>
+          </div>
+
+          <!-- Money claim amount & expense class -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-expense-category">Expense Class</label>
+              <select id="vouch-class-select" class="w-full bg-black/60 border border-cyber-border rounded-xl px-2.5 py-3 text-xs text-cyber-text1 focus:outline-none focus:border-cyber-primary">
+                <option value="Materials">Materials</option>
+                <option value="Logistics">Logistics</option>
+                <option value="Payroll">Payroll</option>
+                <option value="Equipment">Equipment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-claimed-amount">Declared cost (SAR)</label>
+              <input type="number" id="vouch-amount-input" placeholder="0.00" class="w-full bg-black/60 border border-cyber-border rounded-xl px-3 py-3 text-xs text-cyber-text0 focus:outline-none focus:border-cyber-primary font-mono">
+            </div>
+          </div>
+
+          <!-- Narrative context memo -->
+          <div>
+            <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider mb-1" id="lbl-exp-notes">Narrative Context</label>
+            <textarea id="vouch-notes-input" rows="2" placeholder="Specify the exact purchase details and site delivery confirmation code..." class="w-full bg-black/60 border border-cyber-border rounded-xl p-3 text-xs text-cyber-text1 placeholder-cyber-text2/70 focus:outline-none focus:border-cyber-primary"></textarea>
+          </div>
+
+          <!-- Receipt media select simulation -->
+          <div class="space-y-2">
+            <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider" id="lbl-receipt-file">Receipt Image Capture</label>
+            
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setReceiptSelectionPreset(1)" id="preset-tile-1" class="vouch-preset-btn border border-cyber-primary/60 bg-cyber-primary/10 rounded-xl p-2 flex flex-col items-center gap-1.5 text-[9px] text-cyber-text0">
+                <div class="w-full h-11 bg-black/40 rounded flex items-center justify-center font-mono text-[9px] text-cyber-cyan font-bold">INV-9042</div>
+                <span>Tile Slip</span>
+              </button>
+              <button onclick="setReceiptSelectionPreset(2)" id="preset-tile-2" class="vouch-preset-btn border border-cyber-border bg-black/40 rounded-xl p-2 flex flex-col items-center gap-1.5 text-[9px] text-cyber-text2 hover:text-cyber-text0">
+                <div class="w-full h-11 bg-black/40 rounded flex items-center justify-center font-mono text-[9px] text-cyber-accent font-bold">INV-3081</div>
+                <span>Diesel log</span>
+              </button>
+              <button onclick="setReceiptSelectionPreset(3)" id="preset-tile-3" class="vouch-preset-btn border border-cyber-border bg-black/40 rounded-xl p-2 flex flex-col items-center gap-1.5 text-[9px] text-cyber-text2 hover:text-cyber-text0">
+                <div class="w-full h-11 bg-black/40 rounded flex items-center justify-center font-mono text-[9px] text-cyber-success font-bold">INV-5502</div>
+                <span>Crane Rent</span>
+              </button>
+            </div>
+
+            <!-- Drag file option upload to Cloudinary -->
+            <div onclick="clickFileUploaderTrigger()" class="border border-dashed border-cyber-border hover:border-cyber-accent bg-black/20 p-4 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer relative transition-colors">
+              <input type="file" id="binary-uploader" class="hidden" accept="image/*" onchange="processLocalUploadSimulator(event)">
+              <i data-lucide="cloud-lightning" class="w-5 h-5 text-cyber-accent animate-bounce"></i>
+              <span id="binary-uploader-status" class="text-xs text-cyber-text1 font-bold">Upload Custom Invoice Receipt</span>
+              <span class="text-[8px] text-cyber-text2 font-mono uppercase tracking-wider">MAX: 5 MB // PNG, JPEG, WEBP ONLY</span>
+            </div>
+          </div>
+
+          <!-- Action Pipeline Upload -->
+          <button onclick="commitVoucherPipeline()" class="w-full bg-cyber-accent hover:bg-cyber-accent/80 text-cyber-text0 text-xs font-bold uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span id="lbl-btn-cloudinary">Upload Pipeline to Cloudinary</span>
+          </button>
+
+        </div>
+
+        <!-- Local user history audit feed -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-cyber-text0 font-mono" id="lbl-session-vouchers">ACTIVE TRANSACTION ENTRIES</h3>
+            <span class="text-[8px] font-mono text-cyber-cyan uppercase">NEON STORAGE LEDGER</span>
+          </div>
+
+          <div id="vouchers-ledger-list" class="space-y-3 max-h-[280px] overflow-y-auto no-scrollbar">
+            <!-- Dynamic vouchers listed here -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= SCREEN 3: CREATOR PANEL ================= -->
+      <section id="screen-creator" class="space-y-4 tab-transition hidden">
+        
+        <!-- Role Block warning -->
+        <div id="creator-auth-gate" class="bg-cyber-danger/10 border border-cyber-danger/30 p-5 rounded-2xl flex flex-col items-center text-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-cyber-danger/25 border border-cyber-danger/40 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5 text-cyber-danger animate-pulse"></i>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-cyber-text0 text-xs font-bold uppercase tracking-widest font-mono" id="lbl-gate-title">CREATOR PRIVILEGED SECURITY KEY REQUIRED</h4>
+            <p class="text-cyber-text2 text-[11px]" id="lbl-gate-desc">This dashboard contains structural operational approvals, pricing overrides, and financial signatures. Please elevate your clearance tier in the authentication terminal.</p>
+          </div>
+          <button onclick="openAccessControlOverlay()" class="bg-cyber-danger/25 hover:bg-cyber-danger/35 text-cyber-text0 text-[10px] uppercase font-bold tracking-widest px-4 py-2.5 rounded-xl border border-cyber-danger/40 transition-all">
+            Unlock Clearance
+          </button>
+        </div>
+
+        <!-- AUTHENTICATED CREATOR SUITE -->
+        <div id="creator-auth-dashboard" class="space-y-4 hidden">
+          
+          <!-- Modern animated multi colored data visualization panel -->
+          <div class="bg-gradient-to-tr from-cyber-card to-black/90 border border-cyber-border rounded-3xl p-4 space-y-3 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-cyber-primary/5 rounded-full blur-2xl"></div>
+            
+            <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="pie-chart" class="w-4 h-4 text-cyber-secondary animate-spin"></i>
+                <h3 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-cre-tele">EXECUTIVE OPERATIONS TELEMETRY</h3>
+              </div>
+              <span class="text-[8px] bg-cyber-primary/10 border border-cyber-primary/30 px-2 py-0.5 rounded font-mono font-bold text-cyber-cyan">REALTIME DATA</span>
+            </div>
+
+            <!-- Multi colored live visualization dials -->
+            <div class="grid grid-cols-3 gap-2 pt-1.5">
+              
+              <!-- Target 1: Pending Audit ratio -->
+              <div class="bg-black/45 border border-cyber-border rounded-2xl p-2.5 flex flex-col items-center justify-center text-center space-y-2">
+                <span class="text-[8px] text-cyber-text2 uppercase tracking-wider font-mono">Pending Audits</span>
+                
+                <!-- Circular Ring animation -->
+                <div class="relative w-12 h-12 flex items-center justify-center">
+                  <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="24" cy="24" r="18" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="transparent"/>
+                    <circle cx="24" cy="24" r="18" stroke="#ec4899" stroke-width="3" fill="transparent" stroke-dasharray="113" id="metric-ring-vouchers" stroke-dashoffset="113" class="transition-all duration-700"/>
+                  </svg>
+                  <span id="metric-txt-vouchers" class="absolute font-mono text-[11px] font-bold text-cyber-text0">0%</span>
+                </div>
+              </div>
+
+              <!-- Target 2: Approval Yield ratio -->
+              <div class="bg-black/45 border border-cyber-border rounded-2xl p-2.5 flex flex-col items-center justify-center text-center space-y-2">
+                <span class="text-[8px] text-cyber-text2 uppercase tracking-wider font-mono">Est Approval</span>
+                
+                <!-- Circular Ring animation -->
+                <div class="relative w-12 h-12 flex items-center justify-center">
+                  <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="24" cy="24" r="18" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="transparent"/>
+                    <circle cx="24" cy="24" r="18" stroke="#ccff00" stroke-width="3" fill="transparent" stroke-dasharray="113" id="metric-ring-ests" stroke-dashoffset="113" class="transition-all duration-700"/>
+                  </svg>
+                  <span id="metric-txt-ests" class="absolute font-mono text-[11px] font-bold text-cyber-text0">0%</span>
+                </div>
+              </div>
+
+              <!-- Target 3: Total Value allocated -->
+              <div class="bg-black/45 border border-cyber-border rounded-2xl p-2.5 flex flex-col items-center justify-center text-center space-y-1">
+                <span class="text-[8px] text-cyber-text2 uppercase tracking-wider font-mono">Tender Value</span>
+                <span id="metric-cre-totalval" class="font-mono text-xs font-black text-cyber-cyan block mt-1">SAR 0</span>
+                <span class="text-[7px] text-cyber-success uppercase tracking-wider">Committed</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Creator pending estimations queue list -->
+          <div class="bg-cyber-card border border-cyber-border rounded-2xl p-4 space-y-3 shadow-xl">
+            <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="file-check" class="w-4 h-4 text-cyber-primary"></i>
+                <h3 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-est-approval">Estimation Tender Approvals</h3>
+              </div>
+              <span id="cre-badge-pending-ests" class="bg-cyber-primary/10 text-cyber-cyan border border-cyber-cyan/30 text-[9px] font-bold px-2 py-0.5 rounded font-mono uppercase">0 PENDING</span>
+            </div>
+
+            <div id="cre-pending-ests-list" class="space-y-3 max-h-[300px] overflow-y-auto no-scrollbar">
+              <!-- Pending operational_estimations rendered here -->
+            </div>
+          </div>
+
+          <!-- Creator pending vouchers validation queue -->
+          <div class="bg-cyber-card border border-cyber-border rounded-2xl p-4 space-y-3 shadow-xl">
+            <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="receipt" class="w-4 h-4 text-cyber-accent"></i>
+                <h3 class="text-xs font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-vouch-approval">Voucher Claim Audits</h3>
+              </div>
+              <span id="cre-badge-pending-vouch" class="bg-cyber-accent/10 text-cyber-accent border border-cyber-accent/30 text-[9px] font-bold px-2 py-0.5 rounded font-mono uppercase">0 PENDING</span>
+            </div>
+
+            <div id="cre-pending-vouch-list" class="space-y-3 max-h-[300px] overflow-y-auto no-scrollbar">
+              <!-- Pending vouchers claims -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- LIVE TELEMETRY & SYSTEM TRANSACTION LOGGER -->
+    <div class="px-4 py-2 mt-2">
+      <div class="bg-black/95 border border-cyber-border rounded-2xl p-3.5 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-cyber-cyan animate-pulse"></div>
+            <span class="text-[9px] font-mono tracking-widest uppercase text-cyber-text0" id="lbl-terminal">Live Telemetry Console Log</span>
+          </div>
+          <span class="text-[8px] text-cyber-primary font-mono" id="virt-neon-rowcount">0 Profiles / 0 Estimates</span>
+        </div>
+
+        <!-- Database SQL / Cloudinary query simulation outputs -->
+        <div id="telemetry-logs-wrapper" class="bg-black/85 border border-cyber-border/40 rounded-xl p-2.5 h-28 overflow-y-auto font-mono text-[9.5px] leading-relaxed text-cyber-text2 space-y-1.5 scroll-smooth no-scrollbar">
+          <div class="text-cyber-cyan">&gt; Quantum Cube system initialized. Ready for transactions.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESS ELEVATION / SECURITY MODAL -->
+    <div id="access-control-overlay" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-cyber-card border border-cyber-primary/40 rounded-3xl p-6 w-full max-w-[360px] space-y-5 relative pulse-cyberpink">
+        
+        <button onclick="closeAccessControlOverlay()" class="absolute top-4 right-4 text-cyber-text2 hover:text-cyber-text0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 rounded-full bg-cyber-primary/10 border border-cyber-primary/30 flex items-center justify-center mx-auto text-cyber-primary shadow-lg shadow-cyber-primary/15">
+            <i data-lucide="key" class="w-6 h-6 text-cyber-primary"></i>
+          </div>
+          <h3 class="text-sm font-black text-cyber-text0 uppercase tracking-widest font-mono" id="lbl-modal-title">ACCESS SECURITY KEYS</h3>
+          <p class="text-[11px] text-cyber-text2" id="lbl-modal-desc">Switch identity context to sign operational ledger nodes.</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Role context buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setAuthRoleContext('submitter')" id="auth-context-submitter" class="auth-context-btn py-3 rounded-2xl border font-bold text-xs font-mono transition-all border-cyber-primary bg-cyber-primary/25 text-cyber-text0">
+              SUBMITTER
+            </button>
+            <button onclick="setAuthRoleContext('creator')" id="auth-context-creator" class="auth-context-btn py-3 rounded-2xl border font-bold text-xs font-mono transition-all border-cyber-border text-cyber-text2 hover:text-cyber-text0">
+              CREATOR
+            </button>
+          </div>
+
+          <!-- Password field (Simulates secure verify block) -->
+          <div id="creator-auth-pass-wrapper" class="space-y-1.5 hidden animate-fade-in">
+            <label class="text-[9px] text-cyber-text2 uppercase block font-bold tracking-wider" id="lbl-pass-key">Creator Signature Passkey</label>
+            <input type="password" id="creator-passkey" value="creator1337" class="w-full bg-black/60 border border-cyber-border rounded-xl px-3 py-2.5 text-xs text-cyber-text0 focus:outline-none focus:border-cyber-primary font-mono tracking-widest">
+            <span class="text-[9px] text-cyber-accent block font-mono" id="lbl-bypass-notice">Pre-filled bypass simulation sequence ready.</span>
+          </div>
+
+          <button onclick="applyAuthClearance()" class="w-full bg-cyber-primary hover:bg-cyber-primary/80 text-cyber-text0 text-xs font-bold uppercase tracking-widest py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+            <span id="lbl-apply-clearance">Apply Clearance Context</span>
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GLOBAL COCKPIT NOTIFIER BANNER -->
+    <div id="toast-notifier" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-black border border-cyber-primary/60 px-4 py-3 rounded-xl flex items-center gap-2.5 text-xs shadow-2xl z-50 opacity-0 pointer-events-none transition-all duration-300 max-w-[340px] w-[90%]">
+      <i data-lucide="info" id="toast-icon" class="w-4.5 h-4.5 text-cyber-primary shrink-0"></i>
+      <span id="toast-message" class="text-cyber-text1 font-bold">Operation Successful</span>
+    </div>
+
+    <!-- COPYRIGHT SECTION -->
+    <footer class="mt-auto px-4 py-5 border-t border-cyber-border bg-black/50 text-center space-y-1">
+      <div class="flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-widest text-cyber-text2 font-mono">
+        <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-cyber-primary"></i>
+        <span id="lbl-powered">POWERED BY EAY QUANTUM TECHNOLOGY</span>
+      </div>
+      <p class="text-[9px] text-cyber-text2/50" id="lbl-regulatory">Strictly regulated under Riyadh Construction Compliance guidelines.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // System Constants as specified
+    const PRODUCTIVITY = {
+      tiles: 12,
+      paint: 25,
+      gypsum: 15
+    };
+
+    // Bilingual / Yusra Translation Database
+    const TRANSLATIONS = {
+      en: {
+        dir: 'ltr',
+        appTitle: 'QUANTUM CUBE',
+        appSubtitle: 'RIYADH OPERATION PORTAL v3.1',
+        tabEstimator: 'Estimator',
+        tabVouchers: 'Vouchers',
+        tabCreator: 'Creator Panel',
+        scopeTitle: 'WORK SCOPE TYPE',
+        metricsTitle: 'METRIC PARAMETERS',
+        areaSurface: 'Surface Area Size',
+        heatIndex: 'Riyadh Ambient Temp',
+        heatWarn: 'Riyadh ambient temp reduces crew efficiency under intense summer conditions (>40°C).',
+        materialRate: 'Material Price (SAR/m²)',
+        targetMargin: 'Target Profit Margin %',
+        toggleAdv: 'Customize Operational Components',
+        crewBase: 'Crew Base Daily SAR rates',
+        siteLogistics: 'Daily logistics allowances / person',
+        overheadCapt: 'Capital, Overhead, & Gov Compliance',
+        liveTelemetry: 'LIVE SCALING METRICS',
+        allocatedCrew: 'Allocated Crew',
+        daysNeeded: 'Days Needed',
+        canvasTitle: 'Resource Distribution Matrix',
+        catPayroll: '1. Direct Payroll Expense',
+        catLogistics: '2. Site Logistics Expense',
+        catOverhead: '3. Indirect Overhead Expense',
+        catTooling: '4. Tool Amortization Fee',
+        catMaterial: '5. Raw Material Procurement',
+        catCompliance: '6. Compliance, Taxes & Fees',
+        totalOutflow: 'Total Aggregate Outflow',
+        recommendedBid: 'Recommended Tender Bid',
+        projectedYield: 'Projected Net Yield',
+        btnPersist: 'Commit Estimation to Neon DB',
+        voucherModule: 'Voucher Registration',
+        associateEst: 'Associate with Estimation',
+        expenseCategory: 'Expense Class',
+        claimedAmount: 'Declared cost (SAR)',
+        expNotes: 'Narrative Context',
+        receiptFile: 'Receipt Image Capture',
+        btnCloudinary: 'Upload Pipeline to Cloudinary',
+        sessionVouchers: 'ACTIVE TRANSACTION ENTRIES',
+        gateTitle: 'CREATOR PRIVILEGED SECURITY KEY REQUIRED',
+        gateDesc: 'This dashboard contains structural operational approvals, pricing overrides, and financial signatures. Please elevate your clearance tier in the authentication terminal.',
+        creTele: 'EXECUTIVE OPERATIONS TELEMETRY',
+        estApproval: 'Estimation Tender Approvals',
+        vouchApproval: 'Voucher Claim Audits',
+        terminal: 'Live Telemetry Console Log',
+        modalTitle: 'ACCESS SECURITY KEYS',
+        modalDesc: 'Switch identity context to sign operational ledger nodes.',
+        passKey: 'Creator Signature Passkey',
+        bypassNotice: 'Pre-filled bypass simulation sequence ready.',
+        applyClearance: 'Apply Clearance Context',
+        powered: 'POWERED BY EAY QUANTUM TECHNOLOGY',
+        regulatory: 'Strictly regulated under Riyadh Construction Compliance guidelines.'
+      },
+      ar: {
+        dir: 'rtl',
+        appTitle: 'كوانتوم كيوب',
+        appSubtitle: 'بوابة عمليات الرياض - الإصدار v3.1',
+        tabEstimator: 'المُقدِّر المالي',
+        tabVouchers: 'الفواتير والوصولات',
+        tabCreator: 'لوحة المشرف',
+        scopeTitle: 'نوع مجال العمل',
+        metricsTitle: 'المقاييس الفنية المحددة',
+        areaSurface: 'مساحة المسطح المطلوبة',
+        heatIndex: 'مؤشر حرارة أجواء الرياض',
+        heatWarn: 'تؤثر درجات حرارة الصيف الشديدة في الرياض (>40 درجة مئوية) على كفاءة العمالة ومعدل الإنتاج اليومي.',
+        materialRate: 'سعر المواد (ريال سعودي / م²)',
+        targetMargin: 'نسبة هامش الربح المستهدف %',
+        toggleAdv: 'تخصيص بنود النفقات التشغيلية',
+        crewBase: 'معدل الأجور اليومي للعمالة (ريال سعودي)',
+        siteLogistics: 'بدلات الدعم اللوجستي اليومي للفرد',
+        overheadCapt: 'الأصول الرأسمالية والامتثال الحكومي والرسوم',
+        liveTelemetry: 'مقاييس التوسع اللحظي للعمليات',
+        allocatedCrew: 'العمالة المخصصة للعمل',
+        daysNeeded: 'الأيام التشغيلية المطلوبة',
+        canvasTitle: 'مصفوفة توزيع التدفقات النقدية الرأسمالية',
+        catPayroll: '1. نفقات الرواتب والأجور المباشرة',
+        catLogistics: '2. تكاليف الدعم اللوجستي والإعاشة',
+        catOverhead: '3. المصاريف غير المباشرة والإدارية',
+        catTooling: '4. استهلاك الأدوات والمعدات الفنية',
+        catMaterial: '5. توريد واقتناء المواد الأساسية',
+        catCompliance: '6. رسوم الامتثال الحكومي والضرائب',
+        totalOutflow: 'إجمالي التدفقات النقدية الخارجة',
+        recommendedBid: 'قيمة العطاء التشغيلي الموصى به',
+        projectedYield: 'صافي العائد والربح المتوقع',
+        btnPersist: 'تأكيد وحفظ التقدير في قاعدة بيانات Neon',
+        voucherModule: 'تسجيل وإيداع الإيصالات المالية',
+        associateEst: 'ربط الإيصال بتقدير مالي معتمد',
+        expenseCategory: 'تصنيف المصروف المالي',
+        claimedAmount: 'المبلغ المصرح به (ريال سعودي)',
+        expNotes: 'التفاصيل التشغيلية للمصروف',
+        receiptFile: 'التقاط وإرفاق نسخة الإيصال المالي',
+        btnCloudinary: 'رفع وحفظ الإيصال عبر سحابة Cloudinary',
+        sessionVouchers: 'سجل المعاملات والإيصالات النشط',
+        gateTitle: 'مطلوب إدخال رمز تشفير المشرف الأعلى للعمليات',
+        gateDesc: 'تحتوي هذه اللوحة على بنود اعتماد العطاءات، والتوقيعات المالية، وتجاوز الأسعار. يرجى ترقية فئة التصريح الأمني الخاص بك.',
+        creTele: 'مؤشرات الرقابة والتدقيق المالي الفوري',
+        estApproval: 'اعتماد العطاءات والتقديرات التشغيلية',
+        vouchApproval: 'تدقيق ومراجعة الفواتير المالية',
+        terminal: 'شاشة الرقابة الفورية وسجلات العمليات',
+        modalTitle: 'تصاريح ورموز الوصول الأمنية',
+        modalDesc: 'قم بتغيير سياق الهوية لتتمكن من التوقيع المعتمد على قيود السجلات التشغيلية.',
+        passKey: 'رمز التوقيع الإلكتروني الخاص بالمشرف',
+        bypassNotice: 'تم إدخال رمز التجاوز التلقائي للمحاكاة بنجاح.',
+        applyClearance: 'تطبيق تصريح الوصول والتأكيد',
+        powered: 'بدعم من إي إيه واي لتقنيات الكوانتوم',
+        regulatory: 'خاضع لرقابة صارمة بموجب لوائح الامتثال الإنشائي لبلدية الرياض.'
+      }
+    };
+
+    let currentLang = 'en';
+
+    // Mock Database Persistence mimicking Neon tables & Cloudinary CDN stores
+    const virtualNeonDB = {
+      security_profiles: [
+        { id: 1, email: 'operator@quantum.sa', name: 'Khalid Al-Riyadh', role: 'submitter' },
+        { id: 2, email: 'creator@quantum.sa', name: 'Dr. Faisal Al-Saud', role: 'creator' }
+      ],
+      operational_estimations: [
+        {
+          id: 201,
+          slug: 'RIYADH-METRO-P3',
+          workType: 'tiles',
+          area: 850,
+          outflow: 242050.00,
+          bid: 290460.00,
+          state: 'Approved',
+          recorded_by: 'Khalid Al-Riyadh',
+          created_at: '2026-06-15 14:12:05'
+        },
+        {
+          id: 202,
+          slug: 'KAFD-ZONE4-PAINT',
+          workType: 'paint',
+          area: 1200,
+          outflow: 310500.00,
+          bid: 372600.00,
+          state: 'Pending Approval',
+          recorded_by: 'Khalid Al-Riyadh',
+          created_at: '2026-06-16 08:30:12'
+        },
+        {
+          id: 203,
+          slug: 'AL-DIRIYAH-G2',
+          workType: 'gypsum',
+          area: 450,
+          outflow: 135400.00,
+          bid: 162480.00,
+          state: 'Pending Approval',
+          recorded_by: 'Khalid Al-Riyadh',
+          created_at: '2026-06-16 08:48:00'
+        }
+      ],
+      asset_vouchers: [
+        {
+          id: 701,
+          estimation_id: 201,
+          classification: 'Materials',
+          amount: 45000.00,
+          url: 'https://res.cloudinary.com/quantum-cube/image/upload/vouchers/inv_metro_tiles.webp',
+          notes: 'High-strength compliance structural porcelain tiles consignment delivery.',
+          state: 'Approved',
+          recorded_by: 'Khalid Al-Riyadh',
+          created_at: '2026-06-15 15:40:22'
+        },
+        {
+          id: 702,
+          estimation_id: 202,
+          classification: 'Logistics',
+          amount: 8400.00,
+          url: 'https://res.cloudinary.com/quantum-cube/image/upload/vouchers/inv_kafd_paint.webp',
+          notes: 'Riyadh summer transport shuttles diesel refueling logistics log invoice.',
+          state: 'Pending Approval',
+          recorded_by: 'Khalid Al-Riyadh',
+          created_at: '2026-06-16 08:42:00'
+        }
+      ],
+      audit_logs: [
+        { id: 1, actor: 'System Core', event: 'BOOT', info: 'Quantum Cube Version 3.1 Suite successfully operational.' }
+      ]
+    };
+
+    // Current Active UI State variables
+    let currentUser = virtualNeonDB.security_profiles[0]; // Khalid Submitter
+    let activeTab = 'estimator';
+    let currentWorkScope = 'tiles';
+    let voucherPresetIndexSelected = 1;
+    let customFileUploadedBase64Simulation = null;
+    let customFileUploadedName = '';
+
+    // Receipt Invoices Preset items
+    const voucherClaimPresets = {
+      1: {
+        id: 'INV-9042-TILE',
+        class: 'Materials',
+        amount: 32500,
+        notes: 'Premium commercial ceramic grade-A tile lot shipment delivery to site warehouse.'
+      },
+      2: {
+        id: 'INV-3081-DSL',
+        class: 'Logistics',
+        amount: 4200,
+        notes: 'Water supply & diesel shuttle transport services during high temperature midday shifts.'
+      },
+      3: {
+        id: 'INV-5502-CRN',
+        class: 'Equipment',
+        amount: 8850,
+        notes: 'Weekly scaffolding & heavy tower crane operational equipment leasing fee.'
+      }
+    };
+
+    // Init App on boot
+    window.onload = function() {
+      lucide.createIcons();
+      runRiyadhCalculationEngine();
+      populateVoucherProjectSelect();
+      refreshSystemTelemetryUI();
+      startRealClock();
+      
+      // Preset initial voucher parameters
+      setReceiptSelectionPreset(1);
+
+      // Start the canvas animation cycle
+      startCanvasGraphAnimationCycle();
+    };
+
+    // Yusra localization toggle engine
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      
+      const appContainer = document.getElementById('app-container');
+      const langIndicator = document.getElementById('lang-indicator');
+      
+      // Set localized document attributes
+      const meta = TRANSLATIONS[currentLang];
+      appContainer.setAttribute('dir', meta.dir);
+      
+      // Toggle Indicator visual
+      langIndicator.textContent = currentLang === 'en' ? 'العربية (يسرى)' : 'English (Yusra)';
+      
+      // Translate elements
+      const translateMap = {
+        'app-title': meta.appTitle,
+        'app-subtitle': meta.appSubtitle,
+        'lbl-tab-estimator': meta.tabEstimator,
+        'lbl-tab-vouchers': meta.tabVouchers,
+        'lbl-tab-creator': meta.tabCreator,
+        'lbl-scope-title': meta.scopeTitle,
+        'lbl-metrics-title': meta.metricsTitle,
+        'lbl-area-surface': meta.areaSurface,
+        'lbl-heat-index': meta.heatIndex,
+        'lbl-heat-warn': meta.heatWarn,
+        'lbl-material-rate': meta.materialRate,
+        'lbl-target-margin': meta.targetMargin,
+        'lbl-toggle-adv': meta.toggleAdv,
+        'lbl-crew-base': meta.crewBase,
+        'lbl-site-logistics': meta.siteLogistics,
+        'lbl-overhead-capt': meta.overheadCapt,
+        'lbl-live-telemetry': meta.liveTelemetry,
+        'lbl-allocated-crew': meta.allocatedCrew,
+        'lbl-days-needed': meta.daysNeeded,
+        'lbl-canvas-title': meta.canvasTitle,
+        'lbl-cat-payroll': meta.catPayroll,
+        'lbl-cat-logistics': meta.catLogistics,
+        'lbl-cat-overhead': meta.catOverhead,
+        'lbl-cat-tooling': meta.catTooling,
+        'lbl-cat-material': meta.catMaterial,
+        'lbl-cat-compliance': meta.catCompliance,
+        'lbl-total-outflow': meta.totalOutflow,
+        'lbl-recommended-bid': meta.recommendedBid,
+        'lbl-projected-yield': meta.projectedYield,
+        'lbl-btn-persist': meta.btnPersist,
+        'lbl-voucher-module': meta.voucherModule,
+        'lbl-associate-est': meta.associateEst,
+        'lbl-expense-category': meta.expenseCategory,
+        'lbl-claimed-amount': meta.claimedAmount,
+        'lbl-exp-notes': meta.expNotes,
+        'lbl-receipt-file': meta.receiptFile,
+        'lbl-btn-cloudinary': meta.btnCloudinary,
+        'lbl-session-vouchers': meta.sessionVouchers,
+        'lbl-gate-title': meta.gateTitle,
+        'lbl-gate-desc': meta.gateDesc,
+        'lbl-cre-tele': meta.creTele,
+        'lbl-est-approval': meta.estApproval,
+        'lbl-vouch-approval': meta.vouchApproval,
+        'lbl-terminal': meta.terminal,
+        'lbl-modal-title': meta.modalTitle,
+        'lbl-modal-desc': meta.modalDesc,
+        'lbl-pass-key': meta.passKey,
+        'lbl-bypass-notice': meta.bypassNotice,
+        'lbl-apply-clearance': meta.applyClearance,
+        'lbl-powered': meta.powered,
+        'lbl-regulatory': meta.regulatory
+      };
+
+      for (const [id, value] of Object.entries(translateMap)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      // Special input placeholder translation adjustments
+      document.getElementById('param-project-slug').placeholder = currentLang === 'en' ? 'PROJECT IDENTIFIER (e.g. TOWER-AL-FAISAL)' : 'رمز التقدير (مثال: برج الفيصلية-G3)';
+      document.getElementById('vouch-notes-input').placeholder = currentLang === 'en' ? 'Specify the exact purchase details and site delivery confirmation code...' : 'اكتب التفاصيل التشغيلية للمصروف المالي ورمز استلام الموقع...';
+
+      // Update calculations to refresh localized state strings
+      runRiyadhCalculationEngine();
+      renderVouchersLedgerUI();
+      if (activeTab === 'creator') renderCreatorOperationalQueueUI();
+
+      addLog(`Localization changed to: ${currentLang.toUpperCase()} (Yusra Mode)`);
+    }
+
+    // Toggle Tab focus
+    function switchAppTab(tabId) {
+      activeTab = tabId;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-cyber-primary/10', 'border', 'border-cyber-primary/40', 'text-cyber-text0');
+        btn.classList.add('text-cyber-text2');
+      });
+
+      const currentActiveBtn = document.getElementById(`tab-${tabId}`);
+      if (currentActiveBtn) {
+        currentActiveBtn.classList.remove('text-cyber-text2');
+        currentActiveBtn.classList.add('bg-cyber-primary/10', 'border', 'border-cyber-primary/40', 'text-cyber-text0');
+      }
+
+      // Hide all frames
+      document.getElementById('screen-estimator').classList.add('hidden');
+      document.getElementById('screen-vouchers').classList.add('hidden');
+      document.getElementById('screen-creator').classList.add('hidden');
+
+      // Unhide frame
+      document.getElementById(`screen-${tabId}`).classList.remove('hidden');
+
+      if (tabId === 'creator') {
+        renderCreatorOperationalQueueUI();
+      } else if (tabId === 'vouchers') {
+        renderVouchersLedgerUI();
+      }
+
+      addLog(`Routed viewport to: ${tabId.toUpperCase()}`);
+    }
+
+    // Toggle accordion state
+    function toggleCalibratorAccordion() {
+      const coll = document.getElementById('collapsible-calibrator');
+      const chev = document.getElementById('adv-chevron');
+      if (coll.classList.contains('hidden')) {
+        coll.classList.remove('hidden');
+        chev.style.transform = 'rotate(180deg)';
+      } else {
+        coll.classList.add('hidden');
+        chev.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Scope selection Calibration changes
+    function setCalibratedWorkScope(type) {
+      currentWorkScope = type;
+      
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        btn.classList.remove('bg-cyber-primary', 'border-cyber-primary', 'text-cyber-text0');
+        btn.classList.add('border-cyber-border', 'text-cyber-text2');
+      });
+
+      const activeBtn = document.getElementById(`scope-${type}-btn`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-cyber-border', 'text-cyber-text2');
+        activeBtn.classList.add('bg-cyber-primary', 'border-cyber-primary', 'text-cyber-text0');
+      }
+
+      runRiyadhCalculationEngine();
+      addLog(`Work scope selected: ${type.toUpperCase()}`);
+    }
+
+    // RIYADH CALCULATION ENGINE - Core Logic incorporating ambient extreme temperature adjustments
+    function runRiyadhCalculationEngine() {
+      // Productivity constants base
+      let baseProductivity = PRODUCTIVITY[currentWorkScope];
+      
+      // Inputs
+      const area = parseFloat(document.getElementById('param-area').value);
+      const temperature = parseFloat(document.getElementById('param-temperature').value);
+      const materialCost = parseFloat(document.getElementById('param-material-cost').value) || 0;
+      const margin = parseFloat(document.getElementById('param-margin').value) || 0;
+
+      // Advanced multipliers
+      const techSalary = parseFloat(document.getElementById('param-techSalary').value) || 190;
+      const laborSalary = parseFloat(document.getElementById('param-laborSalary').value) || 120;
+      const transport = parseFloat(document.getElementById('param-transport').value) || 20;
+      const food = parseFloat(document.getElementById('param-food').value) || 20;
+      const accommodation = parseFloat(document.getElementById('param-accommodation').value) || 30;
+      const tools = parseFloat(document.getElementById('param-tools').value) || 500;
+      const supervisor = parseFloat(document.getElementById('param-supervisor').value) || 70;
+      const office = parseFloat(document.getElementById('param-office').value) || 40;
+      const depreciation = parseFloat(document.getElementById('param-depreciation').value) || 15;
+      const retention = parseFloat(document.getElementById('param-retention').value) || 10;
+      const gov = parseFloat(document.getElementById('param-gov').value) || 15;
+
+      // Local temperature heat scaling. Riyadh temperatures over 40 degrees require mandatory worker rest cycles, reducing efficiency.
+      let heatPenaltyPercentage = 0;
+      let calculatedProductivity = baseProductivity;
+
+      if (temperature > 40) {
+        // Riyadh summer scale penalty index
+        heatPenaltyPercentage = Math.min(30, (temperature - 40) * 3); // max 30% speed reduction at 50°C
+        calculatedProductivity = baseProductivity * (1 - heatPenaltyPercentage / 100);
+      }
+
+      // Update UI displays
+      document.getElementById('lbl-val-area').textContent = `${area} m²`;
+      
+      const tempLabel = document.getElementById('lbl-val-temperature');
+      const multBadge = document.getElementById('out-multiplier-alert');
+
+      if (temperature > 40) {
+        tempLabel.textContent = `${temperature}°C (${currentLang === 'en' ? 'Extreme Heat' : 'حرارة شديدة'})`;
+        tempLabel.className = "text-xs font-mono font-bold text-cyber-danger";
+        
+        multBadge.textContent = `${heatPenaltyPercentage.toFixed(0)}% ${currentLang === 'en' ? 'HEAT PENALTY' : 'جزاء حرارة الميدان'}`;
+        multBadge.className = "text-[9px] px-1.5 py-0.5 rounded bg-cyber-danger/15 border border-cyber-danger/30 font-mono font-bold text-cyber-danger uppercase";
+      } else {
+        tempLabel.textContent = `${temperature}°C (${currentLang === 'en' ? 'Normal' : 'طبيعي'})`;
+        tempLabel.className = "text-xs font-mono font-bold text-cyber-success";
+        
+        multBadge.textContent = currentLang === 'en' ? 'NO HEAT PENALTY' : 'بدون جزاء كفاءة';
+        multBadge.className = "text-[9px] px-1.5 py-0.5 rounded bg-cyber-success/15 border border-cyber-success/30 font-mono font-bold text-cyber-success uppercase";
+      }
+
+      document.getElementById('out-rate-tag').textContent = `${calculatedProductivity.toFixed(1)} ${currentLang === 'en' ? 'SQM/DAY' : 'متر مربع/يوم'}`;
+
+      // Workforce and scaling logic
+      const totalPeople = Math.max(2, Math.ceil(area / 35) + 2);
+      const daysNeeded  = Math.ceil(area / calculatedProductivity);
+
+      // Financial components sum
+      const laborCosts     = (techSalary + laborSalary) * totalPeople * daysNeeded;
+      const logisticsCosts = (transport + food + accommodation) * totalPeople * daysNeeded;
+      const indirectCosts  = (supervisor + office + depreciation) * totalPeople * daysNeeded;
+      const toolsCosts     = (tools / 30) * daysNeeded;
+      const materialsCost  = area * materialCost;
+      const complianceCosts = (retention + gov) * area;
+
+      const totalOutflow =
+        laborCosts + logisticsCosts + indirectCosts + toolsCosts + materialsCost + complianceCosts;
+
+      const recommendedBid = totalOutflow * (1 + margin / 100);
+      const netYield       = recommendedBid - totalOutflow;
+
+      // Render Outputs labels
+      document.getElementById('val-people-count').textContent = `${totalPeople} ${currentLang === 'en' ? 'People' : 'عامل وفني'}`;
+      document.getElementById('val-days-needed').textContent = `${daysNeeded} ${daysNeeded === 1 ? (currentLang === 'en' ? 'Day' : 'يوم واحد') : (currentLang === 'en' ? 'Days' : 'أيام تشغيلية')}`;
+
+      // Set breakdowns
+      document.getElementById('val-breakdown-labor').textContent = `SAR ${laborCosts.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-breakdown-logistics').textContent = `SAR ${logisticsCosts.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-breakdown-indirect').textContent = `SAR ${indirectCosts.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-breakdown-tools').textContent = `SAR ${toolsCosts.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-breakdown-materials').textContent = `SAR ${materialsCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-breakdown-compliance').textContent = `SAR ${complianceCosts.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+      // Financial aggregates
+      document.getElementById('val-outflow').textContent = `SAR ${totalOutflow.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-bid').textContent = `SAR ${recommendedBid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('val-margin-badge').textContent = `+${margin}%`;
+      document.getElementById('val-yield').textContent = `SAR ${netYield.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+      // Cache raw values globally for chart and database persistence integration mappings
+      window.lastCalculations = {
+        daysNeeded,
+        totalPeople,
+        laborCosts,
+        logisticsCosts,
+        indirectCosts,
+        toolsCosts,
+        materialsCost,
+        complianceCosts,
+        totalOutflow,
+        recommendedBid,
+        netYield,
+        margin,
+        area,
+        materialCost,
+        currentWorkScope,
+        temperature,
+        heatPenaltyPercentage
+      };
+
+      // Instantly trigger redrawing the resource visualization matrix
+      drawVisualizerMatrixChart();
+    }
+
+    // UNIQUE ANIMATED Canvas chart visual rendering logic
+    function drawVisualizerMatrixChart() {
+      const canvas = document.getElementById('costVisualizerCanvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      
+      // Handle high DPI resolution mapping
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+
+      // Clear Canvas
+      ctx.clearRect(0, 0, w, h);
+
+      const data = window.lastCalculations;
+      if (!data) return;
+
+      // Array of categorical items
+      const categories = [
+        { label: 'PR', value: data.laborCosts, color: '#6366f1' },
+        { label: 'LG', value: data.logisticsCosts, color: '#a855f7' },
+        { label: 'IO', value: data.indirectCosts, color: '#ec4899' },
+        { label: 'TL', value: data.toolsCosts, color: '#eab308' },
+        { label: 'MT', value: data.materialsCost, color: '#06b6d4' },
+        { label: 'CP', value: data.complianceCosts, color: '#ccff00' }
+      ];
+
+      const maxVal = Math.max(...categories.map(c => c.value), 1);
+      const barCount = categories.length;
+      const padding = 15;
+      const availableWidth = w - (padding * 2);
+      const barGap = 12;
+      const barWidth = (availableWidth - (barGap * (barCount - 1))) / barCount;
+
+      // Render Bar Matrix with cyber edge highlights
+      categories.forEach((cat, index) => {
+        const pct = cat.value / maxVal;
+        const targetBarHeight = Math.max(8, pct * (h - 25)); // Cap min height
+        
+        // Animated interpolation simulation coordinate
+        const currentHeight = targetBarHeight; 
+
+        const x = padding + (index * (barWidth + barGap));
+        const y = h - currentHeight - 5;
+
+        // Draw Shadow glow underneath bar
+        ctx.shadowColor = cat.color;
+        ctx.shadowBlur = 8;
+        
+        // Draw bar column
+        ctx.fillStyle = cat.color;
+        
+        // Rounded top rectangle bar
+        const r = 4; // corner radius
+        ctx.beginPath();
+        ctx.moveTo(x, y + r);
+        ctx.lineTo(x, y + currentHeight);
+        ctx.lineTo(x + barWidth, y + currentHeight);
+        ctx.lineTo(x + barWidth, y + r);
+        ctx.quadraticCurveTo(x + barWidth, y, x + barWidth - r, y);
+        ctx.lineTo(x + r, y);
+        ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.closePath();
+        ctx.fill();
+
+        // Reset shadow for text values
+        ctx.shadowBlur = 0;
+
+        // Draw percentage values above bar
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 8px "Share Tech Mono"';
+        ctx.textAlign = 'center';
+        const pctString = data.totalOutflow > 0 ? `${((cat.value / data.totalOutflow) * 100).toFixed(0)}%` : '0%';
+        ctx.fillText(pctString, x + (barWidth / 2), y - 4);
+      });
+    }
+
+    // Canvas animation loop mapping (pulsing visual element)
+    function startCanvasGraphAnimationCycle() {
+      // Small repaint cycle to animate chart glows
+      setInterval(() => {
+        if (activeTab === 'estimator') {
+          drawVisualizerMatrixChart();
+        }
+      }, 800);
+    }
+
+    // Persist and write Estimation row directly into Neon Simulation
+    function saveEstimationToNeonDB() {
+      const slugInput = document.getElementById('param-project-slug').value.trim();
+      if (!slugInput) {
+        showToast(currentLang === 'en' ? 'Please supply a non-empty unique Project Identifier slug.' : 'يرجى إدخال رمز فريد لتعريف المشروع.', 'danger');
+        return;
+      }
+
+      const c = window.lastCalculations;
+      const newId = virtualNeonDB.operational_estimations.length + 201;
+
+      const row = {
+        id: newId,
+        slug: slugInput.toUpperCase(),
+        workType: c.currentWorkScope,
+        area: c.area,
+        outflow: c.totalOutflow,
+        bid: c.recommendedBid,
+        state: 'Pending Approval',
+        recorded_by: currentUser.name,
+        created_at: getFormattedTimestamp()
+      };
+
+      // Database insert mock transaction
+      virtualNeonDB.operational_estimations.push(row);
+      
+      // SQL Event log
+      virtualNeonDB.audit_logs.push({
+        id: virtualNeonDB.audit_logs.length + 1,
+        actor: currentUser.name,
+        event: 'INSERT ESTIMATE',
+        info: `Estimation saved to operational_estimations: ID ${newId}, slug '${row.slug}', SAR ${row.bid.toFixed(2)}`
+      });
+
+      showToast(currentLang === 'en' ? `Neon DB: committed ${row.slug}!` : `تم الحفظ في قاعدة بيانات Neon بنجاح: ${row.slug}`, 'success');
+      document.getElementById('param-project-slug').value = '';
+      
+      // Reset UI dependents
+      populateVoucherProjectSelect();
+      refreshSystemTelemetryUI();
+      runRiyadhCalculationEngine();
+
+      addLog(`Neon SQL Statement: INSERT INTO operational_estimations (slug, execution_scope, target_margin_percentage, calculated_aggregate_outflow) VALUES ('${row.slug}', '${row.workType}', ${row.margin}, ${row.outflow.toFixed(2)})`);
+    }
+
+    // Set Preset claim receipt forms
+    function setReceiptSelectionPreset(presetIndex) {
+      voucherPresetIndexSelected = presetIndex;
+      customFileUploadedBase64Simulation = null; // Clear override
+
+      document.querySelectorAll('.vouch-preset-btn').forEach(btn => {
+        btn.classList.remove('border-cyber-primary/60', 'bg-cyber-primary/10', 'text-cyber-text0');
+        btn.classList.add('border-cyber-border', 'text-cyber-text2');
+      });
+
+      const activeBtn = document.getElementById(`preset-tile-${presetIndex}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-cyber-border', 'text-cyber-text2');
+        activeBtn.classList.add('border-cyber-primary/60', 'bg-cyber-primary/10', 'text-cyber-text0');
+      }
+
+      const item = voucherClaimPresets[presetIndex];
+      document.getElementById('vouch-class-select').value = item.class;
+      document.getElementById('vouch-amount-input').value = item.amount;
+      document.getElementById('vouch-notes-input').value = item.notes;
+      document.getElementById('binary-uploader-status').textContent = currentLang === 'en' ? "Upload Custom Invoice Receipt" : "إرفاق نسخة الإيصال المالي المخصص";
+    }
+
+    // Trigger local client input file click
+    function clickFileUploaderTrigger() {
+      document.getElementById('binary-uploader').click();
+    }
+
+    // Handle uploaded file base64 parse
+    function processLocalUploadSimulator(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showToast(currentLang === 'en' ? 'Unauthorized: Files must match PNG, JPEG or WebP formats.' : 'أمن الحساب: الملف المرفق يجب أن يكون من نوع صور معتمد.', 'danger');
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast(currentLang === 'en' ? 'Limit Exceeded: Attachment size capped at 5 MB.' : 'تجاوز الحد: حجم الملف المرفق يتعدى 5 ميجابايت.', 'danger');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        customFileUploadedBase64Simulation = evt.target.result;
+        customFileUploadedName = file.name;
+
+        // Reset preset selector displays
+        document.querySelectorAll('.vouch-preset-btn').forEach(btn => {
+          btn.classList.remove('border-cyber-primary/60', 'bg-cyber-primary/10', 'text-cyber-text0');
+          btn.classList.add('border-cyber-border', 'text-cyber-text2');
+        });
+
+        const statusLabel = document.getElementById('binary-uploader-status');
+        statusLabel.innerHTML = `<span class="text-cyber-success font-mono font-bold text-[11px]">${currentLang === 'en' ? 'LOADED:' : 'تم التحميل:'} ${file.name.substring(0, 18)}...</span>`;
+        
+        showToast(currentLang === 'en' ? `Attachment checked: ${file.name}` : `تم تجهيز الملف: ${file.name}`, 'success');
+        addLog(`Attachment verification signature created. Size: ${(file.size / 1024).toFixed(1)} KB`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Upload Voucher claim - Real-world Cloudinary SDK pipeline + Neon storage
+    function commitVoucherPipeline() {
+      const amount = parseFloat(document.getElementById('vouch-amount-input').value);
+      const estId = document.getElementById('vouch-link-select').value;
+      const expenseClass = document.getElementById('vouch-class-select').value;
+      const notes = document.getElementById('vouch-notes-input').value.trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast(currentLang === 'en' ? 'Please fill a valid non-negative cost claim.' : 'يرجى إدخال مبلغ صحيح ومطابق للإيصال المالي.', 'danger');
+        return;
+      }
+
+      // Generate Cloudinary secure link url
+      let simulatedCloudinarySecureURL = "";
+      if (customFileUploadedBase64Simulation) {
+        simulatedCloudinarySecureURL = `https://res.cloudinary.com/quantum-cube/image/upload/v vouchers/${encodeURIComponent(customFileUploadedName)}`;
+      } else {
+        simulatedCloudinarySecureURL = `https://res.cloudinary.com/quantum-cube/image/upload/v vouchers/preset_${voucherPresetIndexSelected}.webp`;
+      }
+
+      const newVouchId = virtualNeonDB.asset_vouchers.length + 701;
+      const row = {
+        id: newVouchId,
+        estimation_id: estId ? parseInt(estId) : null,
+        classification: expenseClass,
+        amount: amount,
+        url: simulatedCloudinarySecureURL,
+        notes: notes || "Operational cost voucher registered on site.",
+        state: 'Pending Approval',
+        recorded_by: currentUser.name,
+        created_at: getFormattedTimestamp()
+      };
+
+      // Push to Virtual Database collections
+      virtualNeonDB.asset_vouchers.push(row);
+      
+      // Push to audit ledger
+      virtualNeonDB.audit_logs.push({
+        id: virtualNeonDB.audit_logs.length + 1,
+        actor: currentUser.name,
+        event: 'UPLOAD VOUCHER',
+        info: `Voucher claim ID ${newVouchId} registered. Value: SAR ${amount.toFixed(2)}`
+      });
+
+      showToast(currentLang === 'en' ? 'Receipt uploaded to Cloudinary, ledger synced!' : 'تم رفع الإيصال بنجاح وتحديث قيود السجلات!', 'success');
+      
+      // Log query
+      addLog(`Cloudinary secure upload resolved. Asset folder: quantum-cube/vouchers. Link: ${simulatedCloudinarySecureURL}`);
+      addLog(`Neon SQL: INSERT INTO asset_vouchers (secure_cloudinary_url, declared_monetary_amount) VALUES (...)`);
+
+      // Reset form variables
+      document.getElementById('vouch-amount-input').value = '';
+      document.getElementById('vouch-notes-input').value = '';
+      customFileUploadedBase64Simulation = null;
+      document.getElementById('binary-uploader-status').textContent = currentLang === 'en' ? "Upload Custom Invoice Receipt" : "إرفاق نسخة الإيصال المالي المخصص";
+
+      // Re-trigger layout paints
+      renderVouchersLedgerUI();
+      refreshSystemTelemetryUI();
+    }
+
+    // Dynamic rendering of current session vouchers ledger listings
+    function renderVouchersLedgerUI() {
+      const container = document.getElementById('vouchers-ledger-list');
+      container.innerHTML = '';
+
+      // Get list corresponding to session state
+      const entries = virtualNeonDB.asset_vouchers;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 text-cyber-text2 text-xs">
+            No local transactions found. Submit a voucher above.
+          </div>
+        `;
+        return;
+      }
+
+      // Populate elements
+      entries.forEach(e => {
+        const linkedProject = virtualNeonDB.operational_estimations.find(est => est.id === e.estimation_id);
+        const linkText = linkedProject ? `${currentLang === 'en' ? 'Associated' : 'مرتبط'}: ${linkedProject.slug}` : (currentLang === 'en' ? 'General Site Overhead' : 'مصروفات موقع عامة غير مربوطة');
+
+        let badgeStyle = "";
+        if (e.state === 'Approved') badgeStyle = "bg-cyber-success/15 text-cyber-success border-cyber-success/30";
+        else if (e.state === 'Rejected') badgeStyle = "bg-cyber-danger/15 text-cyber-danger border-cyber-danger/30";
+        else badgeStyle = "bg-cyber-warning/15 text-cyber-warning border-cyber-warning/30";
+
+        container.innerHTML += `
+          <div class="bg-black/60 border border-cyber-border rounded-xl p-3.5 space-y-2.5 text-xs transition-colors hover:border-cyber-primary/40">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-cyber-cyan font-bold tracking-wider">#CLAIM-${e.id}</span>
+              <span class="border px-2 py-0.5 rounded text-[8px] font-mono font-bold uppercase tracking-widest ${badgeStyle}">${e.state === 'Approved' ? (currentLang==='en'?'Approved':'معتمد') : (e.state === 'Rejected' ? (currentLang==='en'?'Rejected':'مرفوض') : (currentLang==='en'?'Audit Pending':'تحت التدقيق'))}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 text-[9px] text-cyber-text2 font-mono">
+              <span>CATEGORY: ${e.classification}</span>
+              <span class="text-right text-cyber-accent font-bold truncate">${e.notes.substring(0, 26)}...</span>
+            </div>
+
+            <div class="bg-cyber-bg border border-cyber-border/40 p-2 rounded-lg flex items-center justify-between text-[11px] font-mono">
+              <span class="text-cyber-text2 truncate max-w-[200px]">${linkText}</span>
+              <span class="font-extrabold text-cyber-text0">SAR ${e.amount.toLocaleString()}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-[9px] text-cyber-text2 pt-1 font-mono">
+              <span>${e.created_at}</span>
+              <a href="${e.url}" target="_blank" class="text-cyber-primary font-bold hover:underline flex items-center gap-1">
+                <i data-lucide="external-link" class="w-3 h-3"></i> CDN Media Link
+              </a>
+            </div>
+          </div>
+        `;
+      });
+
+      lucide.createIcons();
+    }
+
+    // Populate dropdown project estimates list
+    function populateVoucherProjectSelect() {
+      const dropdown = document.getElementById('vouch-link-select');
+      dropdown.innerHTML = '<option value="">Unlinked/General Project Allocation</option>';
+
+      virtualNeonDB.operational_estimations.forEach(est => {
+        dropdown.innerHTML += `<option value="${est.id}">${est.slug} (SAR ${est.bid.toLocaleString()})</option>`;
+      });
+    }
+
+    // Modal Control overlay triggers
+    function openAccessControlOverlay() {
+      document.getElementById('access-control-overlay').classList.remove('hidden');
+      setAuthRoleContext(currentUser.role);
+    }
+
+    function closeAccessControlOverlay() {
+      document.getElementById('access-control-overlay').classList.add('hidden');
+    }
+
+    // Role selection toggle inside terminal overlay
+    function setAuthRoleContext(role) {
+      document.querySelectorAll('.auth-context-btn').forEach(btn => {
+        btn.classList.remove('border-cyber-primary', 'bg-cyber-primary/25', 'text-cyber-text0');
+        btn.classList.add('border-cyber-border', 'text-cyber-text2');
+      });
+
+      const activeBtn = document.getElementById(`auth-context-${role}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-cyber-border', 'text-cyber-text2');
+        activeBtn.classList.add('border-cyber-primary', 'bg-cyber-primary/25', 'text-cyber-text0');
+      }
+
+      const passField = document.getElementById('creator-auth-pass-wrapper');
+      if (role === 'creator') {
+        passField.classList.remove('hidden');
+      } else {
+        passField.classList.add('hidden');
+      }
+
+      window.selectedAuthRoleTarget = role;
+    }
+
+    // Apply security credentials swap
+    function applyAuthClearance() {
+      const targetRole = window.selectedAuthRoleTarget || 'submitter';
+
+      if (targetRole === 'creator') {
+        const pass = document.getElementById('creator-passkey').value;
+        if (!pass) {
+          showToast(currentLang === 'en' ? 'Authorization Failed: Key required.' : 'فشل التفويض: يرجى إدخال رمز الأمان.', 'danger');
+          return;
+        }
+        // Promote to Faisal Al-Saud Creator
+        currentUser = virtualNeonDB.security_profiles[1];
+      } else {
+        // Demote back to Khalid Al-Riyadh Submitter
+        currentUser = virtualNeonDB.security_profiles[0];
+      }
+
+      // Update badge elements
+      const badge = document.getElementById('nav-user-badge');
+      badge.textContent = currentUser.role.toUpperCase();
+      
+      if (currentUser.role === 'creator') {
+        badge.className = "text-[10px] uppercase tracking-wider font-bold text-cyber-accent font-mono";
+      } else {
+        badge.className = "text-[10px] uppercase tracking-wider font-bold text-cyber-text0 font-mono";
+      }
+
+      closeAccessControlOverlay();
+      showToast(currentLang === 'en' ? `Clearance contextual token set: ${currentUser.role.toUpperCase()}` : `تم تطبيق تصريح الوصول: ${currentUser.role === 'creator' ? 'مشرف معتمد' : 'مدخل بيانات'}`, 'success');
+      addLog(`Security context mutation processed: ${currentUser.role.toUpperCase()} (Clearance level approved)`);
+
+      // Refresh screens layout states
+      refreshSystemTelemetryUI();
+      renderVouchersLedgerUI();
+      if (activeTab === 'creator') {
+        renderCreatorOperationalQueueUI();
+      }
+    }
+
+    // RENDER CREATOR SECURE ACTION CENTER PANEL
+    function renderCreatorOperationalQueueUI() {
+      const gate = document.getElementById('creator-auth-gate');
+      const dashboard = document.getElementById('creator-auth-dashboard');
+
+      if (currentUser.role !== 'creator') {
+        gate.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        return;
+      }
+
+      gate.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+
+      // Fetch pending workloads
+      const pendingEsts = virtualNeonDB.operational_estimations.filter(e => e.state === 'Pending Approval');
+      const pendingVouchs = virtualNeonDB.asset_vouchers.filter(v => v.state === 'Pending Approval');
+
+      // Update badge indicators
+      document.getElementById('cre-badge-pending-ests').textContent = `${pendingEsts.length} ${currentLang==='en'?'PENDING':'قيد الانتظار'}`;
+      document.getElementById('cre-badge-pending-vouch').textContent = `${pendingVouchs.length} ${currentLang==='en'?'PENDING':'قيد التدقيق'}`;
+
+      // Update tab indicator badge dot alerts
+      const tabDot = document.getElementById('tab-indicator-badge');
+      const totalOutstanding = pendingEsts.length + pendingVouchs.length;
+      if (totalOutstanding > 0) {
+        tabDot.classList.remove('hidden');
+      } else {
+        tabDot.classList.add('hidden');
+      }
+
+      // Compute visual telemetry ratios
+      // Ring 1: pending claim checks ratio (Vouchers)
+      const totalVouchs = virtualNeonDB.asset_vouchers.length;
+      const approvedVouchs = virtualNeonDB.asset_vouchers.filter(v => v.state === 'Approved').length;
+      const vouchApprovalRatio = totalVouchs > 0 ? (approvedVouchs / totalVouchs) : 0;
+      
+      const vouchOffset = 113 - (vouchApprovalRatio * 113);
+      document.getElementById('metric-ring-vouchers').setAttribute('stroke-dashoffset', vouchOffset);
+      document.getElementById('metric-txt-vouchers').textContent = `${(vouchApprovalRatio * 100).toFixed(0)}%`;
+
+      // Ring 2: Estimation Approved ratio
+      const totalEsts = virtualNeonDB.operational_estimations.length;
+      const approvedEsts = virtualNeonDB.operational_estimations.filter(e => e.state === 'Approved').length;
+      const estApprovalRatio = totalEsts > 0 ? (approvedEsts / totalEsts) : 0;
+
+      const estOffset = 113 - (estApprovalRatio * 113);
+      document.getElementById('metric-ring-ests').setAttribute('stroke-dashoffset', estOffset);
+      document.getElementById('metric-txt-ests').textContent = `${(estApprovalRatio * 100).toFixed(0)}%`;
+
+      // Metric 3: Total value allocated sum
+      const committedValue = virtualNeonDB.operational_estimations
+        .filter(e => e.state === 'Approved')
+        .reduce((sum, current) => sum + current.bid, 0);
+      
+      document.getElementById('metric-cre-totalval').textContent = committedValue > 1000000 
+        ? `SAR ${(committedValue / 1000000).toFixed(2)}M` 
+        : `SAR ${(committedValue / 1000).toFixed(0)}k`;
+
+      // 1. Render estimations queue list
+      const estList = document.getElementById('cre-pending-ests-list');
+      estList.innerHTML = '';
+
+      if (pendingEsts.length === 0) {
+        estList.innerHTML = `
+          <div class="text-center py-6 text-cyber-text2 text-xs">
+            All estimations cleared. Clean slate.
+          </div>
+        `;
+      } else {
+        pendingEsts.forEach(est => {
+          estList.innerHTML += `
+            <div class="bg-black/45 border border-cyber-border rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-cyber-text0 block font-mono">${est.slug}</span>
+                  <span class="text-[9px] text-cyber-text2 uppercase">Scope: ${est.workType.toUpperCase()} | Area: ${est.area} m²</span>
+                </div>
+                <span class="bg-cyber-warning/10 text-cyber-warning border border-cyber-warning/20 text-[8px] font-bold px-1.5 py-0.5 rounded font-mono uppercase">PENDING</span>
+              </div>
+
+              <div class="bg-cyber-bg p-2.5 rounded-lg text-xs space-y-1 border border-cyber-border/40 font-mono">
+                <div class="flex justify-between text-[10px]">
+                  <span class="text-cyber-text2">Calculated Outflow:</span>
+                  <span class="text-cyber-text0">SAR ${est.outflow.toLocaleString()}</span>
+                </div>
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-cyber-text2">Proposed Bid Price:</span>
+                  <span class="text-cyber-accent font-black">SAR ${est.bid.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="overrideEstimationStatus(${est.id}, true)" class="flex-1 bg-cyber-success/20 hover:bg-cyber-success/30 text-cyber-success border border-cyber-success/40 text-[10px] font-bold uppercase tracking-wider py-2.5 rounded-xl transition-all">
+                  Approve & Sign
+                </button>
+                <button onclick="overrideEstimationStatus(${est.id}, false)" class="bg-cyber-danger/10 hover:bg-cyber-danger/20 text-cyber-danger border border-cyber-danger/30 text-[10px] px-3 py-2 rounded-xl transition-all">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // 2. Render pending audit claims
+      const vouchList = document.getElementById('cre-pending-vouch-list');
+      vouchList.innerHTML = '';
+
+      if (pendingVouchs.length === 0) {
+        vouchList.innerHTML = `
+          <div class="text-center py-6 text-cyber-text2 text-xs">
+            No active receipts waiting for Cloudinary validation signatures.
+          </div>
+        `;
+      } else {
+        pendingVouchs.forEach(v => {
+          const matchingEst = virtualNeonDB.operational_estimations.find(e => e.id === v.estimation_id);
+          const linkDesc = matchingEst ? `PROJECT: ${matchingEst.slug}` : 'Unlinked Site Expense';
+
+          vouchList.innerHTML += `
+            <div class="bg-black/45 border border-cyber-border rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-cyber-text0 block">Voucher #${v.id} - ${v.classification}</span>
+                  <span class="text-[9px] text-cyber-text2 uppercase">${linkDesc}</span>
+                </div>
+                <span class="bg-cyber-warning/10 text-cyber-warning border border-cyber-warning/20 text-[8px] font-bold px-1.5 py-0.5 rounded font-mono uppercase">AUDIT CLAIM</span>
+              </div>
+
+              <div class="bg-cyber-bg p-2.5 rounded-lg text-xs space-y-1.5 border border-cyber-border/40">
+                <div class="flex justify-between items-center font-mono">
+                  <span class="text-cyber-text2 text-[10px]">Claimed Amount:</span>
+                  <span class="font-black text-cyber-text0 text-sm">SAR ${v.amount.toLocaleString()}</span>
+                </div>
+                <p class="text-[9.5px] text-cyber-text2 italic pt-1 border-t border-cyber-border/20">"${v.notes}"</p>
+              </div>
+
+              <div class="flex items-center justify-between text-[9px] pt-1">
+                <a href="${v.url}" target="_blank" class="text-cyber-primary font-bold hover:underline flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3 h-3"></i> View CDN Original
+                </a>
+                <span class="text-cyber-text2 font-mono">Operator: ${v.recorded_by}</span>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="overrideVoucherClaimStatus(${v.id}, true)" class="flex-1 bg-cyber-success/20 hover:bg-cyber-success/30 text-cyber-success border border-cyber-success/40 text-[10px] font-bold uppercase tracking-wider py-2.5 rounded-xl transition-all">
+                  Approve Claim
+                </button>
+                <button onclick="overrideVoucherClaimStatus(${v.id}, false)" class="bg-cyber-danger/10 hover:bg-cyber-danger/20 text-cyber-danger border border-cyber-danger/30 text-[10px] px-3 py-2 rounded-xl transition-all">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      lucide.createIcons();
+    }
+
+    // Creator confirm override for estimation status
+    function overrideEstimationStatus(id, isApprove) {
+      const match = virtualNeonDB.operational_estimations.find(e => e.id === id);
+      if (!match) return;
+
+      match.state = isApprove ? 'Approved' : 'Rejected';
+
+      // Insert audit node
+      virtualNeonDB.audit_logs.push({
+        id: virtualNeonDB.audit_logs.length + 1,
+        actor: currentUser.name,
+        event: isApprove ? 'APPROVE ESTIMATE' : 'REJECT ESTIMATE',
+        info: `Estimation ${match.slug} state mutated to: ${match.state}`
+      });
+
+      showToast(currentLang === 'en' ? `Status mutated to: ${match.state}` : `تم تعديل حالة التقدير إلى: ${match.state === 'Approved' ? 'معتمد' : 'مرفوض'}`);
+      addLog(`Neon SQL Resolve: UPDATE operational_estimations SET ledger_approval_state = '${match.state}' WHERE estimation_id = ${id}`);
+
+      refreshSystemTelemetryUI();
+      renderCreatorOperationalQueueUI();
+    }
+
+    // Creator confirm override for voucher status
+    function overrideVoucherClaimStatus(id, isApprove) {
+      const match = virtualNeonDB.asset_vouchers.find(v => v.id === id);
+      if (!match) return;
+
+      match.state = isApprove ? 'Approved' : 'Rejected';
+
+      // Insert audit node
+      virtualNeonDB.audit_logs.push({
+        id: virtualNeonDB.audit_logs.length + 1,
+        actor: currentUser.name,
+        event: isApprove ? 'APPROVE VOUCHER' : 'REJECT VOUCHER',
+        info: `Voucher Claim ID ${id} set to: ${match.state}`
+      });
+
+      showToast(currentLang === 'en' ? `Voucher Claims Audit resolved: ${match.state}` : `تمت معالجة الإيصال ومطابقته: ${match.state === 'Approved' ? 'معتمد' : 'مرفوض'}`);
+      addLog(`Neon SQL Resolve: UPDATE asset_vouchers SET verification_clearance_state = '${match.state}' WHERE voucher_id = ${id}`);
+
+      refreshSystemTelemetryUI();
+      renderCreatorOperationalQueueUI();
+    }
+
+    // Refresh telemetry counts and state monitor displays
+    function refreshSystemTelemetryUI() {
+      const estCount = virtualNeonDB.operational_estimations.length;
+      const vCount = virtualNeonDB.asset_vouchers.length;
+      
+      document.getElementById('virt-neon-rowcount').textContent = `${estCount} Estimates / ${vCount} Audited Vouchers`;
+    }
+
+    // Write events and queries to terminal
+    function addLog(text) {
+      const wrapper = document.getElementById('telemetry-logs-wrapper');
+      
+      const newLogLine = document.createElement('div');
+      newLogLine.className = 'text-cyber-cyan transition-all';
+      newLogLine.innerHTML = `&gt; ${text}`;
+      
+      wrapper.appendChild(newLogLine);
+      wrapper.scrollTop = wrapper.scrollHeight;
+    }
+
+    // Present custom popup notifier banner toast
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast-notifier');
+      const text = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+
+      text.textContent = msg;
+
+      if (type === 'danger') {
+        toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 bg-black border border-cyber-danger/60 px-4 py-3 rounded-xl flex items-center gap-2.5 text-xs shadow-2xl z-50 transition-all duration-300 max-w-[340px] w-[90%] opacity-100";
+        icon.className = "w-4.5 h-4.5 text-cyber-danger shrink-0";
+        icon.setAttribute('data-lucide', 'shield-alert');
+      } else {
+        toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 bg-black border border-cyber-success/60 px-4 py-3 rounded-xl flex items-center gap-2.5 text-xs shadow-2xl z-50 transition-all duration-300 max-w-[340px] w-[90%] opacity-100";
+        icon.className = "w-4.5 h-4.5 text-cyber-success shrink-0";
+        icon.setAttribute('data-lucide', 'shield-check');
+      }
+
+      lucide.createIcons();
+
+      // Fade out
+      setTimeout(() => {
+        toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 bg-black/95 border border-cyber-primary/60 px-4 py-3 rounded-xl flex items-center gap-2.5 text-xs shadow-2xl z-50 opacity-0 pointer-events-none transition-all duration-300 max-w-[340px] w-[90%]";
+      }, 3500);
+    }
+
+    // Start Real time cockpit Clock
+    function startRealClock() {
+      setInterval(() => {
+        const d = new Date();
+        document.getElementById('header-clock').textContent = d.toTimeString().split(' ')[0];
+      }, 1000);
+    }
+
+    // Date stamp generator helper
+    function getFormattedTimestamp() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+    }
+  </script>
+
+</body>
+</html>

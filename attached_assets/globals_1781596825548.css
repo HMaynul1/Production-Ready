@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: #020205;
+  color: #f8fafc;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Cyberpunk grid background ───────────────────── */
+.qc-grid {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Radial page gradient ────────────────────────── */
+.qc-bg {
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(99,102,241,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 100% 100%, rgba(236,72,153,0.07) 0%, transparent 60%),
+    #020205;
+}
+
+/* ── Glass panel ─────────────────────────────────── */
+.glass {
+  background: rgba(7, 13, 25, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Neon glow utilities ─────────────────────────── */
+.glow-indigo { box-shadow: 0 0 16px rgba(99,102,241,0.25); }
+.glow-pink   { box-shadow: 0 0 16px rgba(236,72,153,0.20); }
+
+/* ── Scan line animation ─────────────────────────── */
+@keyframes scanline {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.03) 3px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Pulse animation ─────────────────────────────── */
+@keyframes qcPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.qc-pulse { animation: qcPulse 2s ease-in-out infinite; }
+
+/* ── Listening ring ──────────────────────────────── */
+@keyframes listenRing {
+  0%   { box-shadow: 0 0 0 0 rgba(236,72,153,0.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(236,72,153,0); }
+  100% { box-shadow: 0 0 0 0 rgba(236,72,153,0); }
+}
+.listening { animation: listenRing 1.4s ease-out infinite; }
+
+/* ── Input base ──────────────────────────────────── */
+.qc-input {
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: "JetBrains Mono", monospace;
+  outline: none;
+  transition: border-color .15s;
+}
+.qc-input:focus { border-color: #6366f1; }
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+
+/* ── Toast ───────────────────────────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.toast { animation: slideUp 0.25s ease-out; }
+
+/* ── Safe-area padding for notch devices ─────────── */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }

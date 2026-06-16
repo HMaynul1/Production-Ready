@@ -1,0 +1,553 @@
+**Creating master prompt/spec file**  
+I’m working on generating a detailed master prompt/spec file based on the user’s blueprint and relevant documentation. This will include sections like role, stack, product scope, and more, with citations where applicable.
+Absolutely — here is a **copy-paste master prompt/spec file** you can hand to a coding agent or use as the canonical build brief for **Quantum Cube v3**. It is grounded in your current **Quantum Cube** blueprint in your file, which defines the mobile-first cyberpunk UI, Riyadh estimation model, role-based access, and the intended Next.js + Neon + Cloudinary stack. 
+
+I also aligned the implementation instructions with current platform documentation:
+- Next.js environment variables are loaded from `.env*`, and non-`NEXT_PUBLIC_` variables stay server-side; the docs warn that `.env` files generally should not be committed. 
+- Next.js App Router uses **Route Handlers** in the `app` directory for backend endpoints. 
+- Neon recommends `@neondatabase/serverless` for Next.js App Router and server/serverless queries. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+- Cloudinary states that the API secret must never be exposed in client-side code, and user-provided upload input should be validated and sanitized. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[4](https://www.authgear.com/post/nextjs-security-best-practices/)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+- Production PWAs require a valid manifest, icons, HTTPS, and a service worker for installability and offline behavior. [6](https://cloudinary.com/documentation/cloudinary_sdks)[7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+---
+
+# MASTER PROMPT / SPEC FILE — Quantum Cube v3 Production Build
+
+## 0) Role and Mission
+
+You are a senior full-stack product engineer tasked with building **Quantum Cube v3**, a **production-grade, mobile-first Progressive Web Application** for **construction cost estimation, voucher capture, and approval workflow management** focused on **Riyadh market operations**. The product must preserve the functional intent of the existing Quantum Cube blueprint: a cyberpunk deep-dark mobile UI, Riyadh-specific estimation math, dual-role authorization model (`creator` / `submitter`), and a backend powered by Neon and Cloudinary. 
+
+Your output must be a **real, deployable application**, not a mockup. It must use:
+- **Next.js App Router**
+- **real backend Route Handlers**
+- **real Neon persistence**
+- **real Cloudinary upload flow**
+- **secure session-based authentication**
+- **mobile-first installable PWA behavior** [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[6](https://cloudinary.com/documentation/cloudinary_sdks)
+
+---
+
+## 1) Core Product Definition
+
+Build a system called **Quantum Cube** with the following real-world modules:
+
+1. **Estimator Module**  
+   A Riyadh-focused construction cost calculator for `tiles`, `paint`, and `gypsum`, using the productivity constants and outflow formulas defined in the existing Quantum Cube blueprint. 
+
+2. **Voucher Module**  
+   A mobile-friendly voucher/receipt capture workflow that allows users to upload images from the device camera or file picker, stores the media in Cloudinary, and persists linked metadata in Neon. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+3. **Authentication & Clearance Module**  
+   A real server-side login/session system with two roles:
+   - `submitter`
+   - `creator`  
+   The existing blueprint explicitly differentiates these roles and requires privileged mutation controls for creator-level users. 
+
+4. **Approval Workflow Module**  
+   A creator-only control layer where pending estimations and vouchers can be approved or rejected, with all actions persisted to the database and tracked in audit fields/logs. The existing blueprint already describes approval state handling for estimations and vouchers. 
+
+5. **Payroll/Ledger Foundation**  
+   Preserve the payroll ledger concept from the current schema and keep it extensible for future workforce payout tracking. 
+
+---
+
+## 2) Technology Stack (Non-Negotiable)
+
+Use the following stack:
+
+- **Framework:** Next.js App Router [9](https://vercel.com/docs/deployments)
+- **Frontend:** React with mobile-first responsive UI inside Next.js [9](https://vercel.com/docs/deployments)
+- **Backend pattern:** Route Handlers inside `app/api/*` using `route.js` or `route.ts` files 
+- **Database:** Neon serverless PostgreSQL using `@neondatabase/serverless` [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+- **Media pipeline:** Cloudinary backend SDK or authenticated server-side upload flow [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+- **Validation:** strict server-side request validation for all input that changes data or uploads media; this is especially important because Cloudinary explicitly recommends validating and sanitizing user-provided input. [4](https://www.authgear.com/post/nextjs-security-best-practices/)
+- **PWA layer:** valid manifest + service worker + installable assets + HTTPS deployment expectations. [6](https://cloudinary.com/documentation/cloudinary_sdks)[7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+---
+
+## 3) Security Rules (Absolute Requirements)
+
+Implement these rules exactly:
+
+1. **Do not hardcode secrets anywhere in source code.**  
+   Next.js environment variables must be loaded from `.env*`, and non-`NEXT_PUBLIC_` values stay server-side. The docs warn that `.env` files generally should not be committed. 
+
+2. **Do not expose the database URL, session secret, or Cloudinary API secret to the browser.**  
+   Next.js only exposes variables prefixed with `NEXT_PUBLIC_`; private env vars should remain server-side. Cloudinary explicitly says the API secret should never be exposed in client-side code. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+3. **Authentication must be server-side only.**  
+   No client-side-only login checks, no plaintext admin logic in React components, and no secret comparisons in frontend code. This requirement is derived from the need to keep private variables on the server and from the current blueprint’s privileged control model. 
+
+4. **All privileged actions must verify both session and role.**  
+   Creator-only actions include approvals, overrides, and other mutation-heavy admin operations described in the current Quantum Cube blueprint. 
+
+5. **All upload-related text fields and metadata must be validated and sanitized before being sent to Cloudinary APIs.**  
+   Cloudinary documents this as best practice for fields like `public_id`, tags, and context-related input. [4](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+---
+
+## 4) Real Backend Requirements
+
+Use **Next.js Route Handlers** for all backend endpoints. Route Handlers are the documented backend request handler model inside the `app` directory. 
+
+### Required server endpoints
+
+Implement these endpoints:
+
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `POST /api/estimate`
+- `POST /api/estimations/create`
+- `GET /api/estimations/list`
+- `POST /api/estimations/approve`
+- `POST /api/vouchers/upload`
+- `GET /api/vouchers/list`
+- `POST /api/vouchers/approve`
+
+These routes reflect the product model in your current blueprint: estimation, voucher handling, and approval state management. 
+
+### Backend runtime notes
+
+- Use a **Node.js runtime** for routes that use backend SDKs or binary upload handling, especially routes that call Cloudinary. This is a build requirement for practical backend SDK usage. The source material explicitly confirms Route Handlers support backend request processing in App Router, and Cloudinary backend SDKs handle authenticated uploads. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+---
+
+## 5) Database Rules and Data Model
+
+Use **Neon** with **`@neondatabase/serverless`**. The Neon docs specifically show this as the pattern for App Router server-side queries. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+
+### Required DB access pattern
+
+Use this pattern:
+
+```javascript
+import { neon } from "@neondatabase/serverless";
+const sql = neon(process.env.DATABASE_URL);
+```
+
+This is directly shown in the Neon App Router documentation and integration examples. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+
+### Required tables
+
+The current Quantum Cube blueprint already defines `system_users` / `security_profiles`, estimations, vouchers, and a payroll ledger concept. Preserve these core entities, but harden them for production with proper auditing and approval fields. 
+
+Implement these logical tables:
+
+- `security_profiles`
+- `operational_estimations`
+- `asset_vouchers`
+- `payroll_ledger`
+- `audit_log`
+
+### Required database behavior
+
+- persist every created estimation
+- persist every uploaded voucher record
+- persist every approval/rejection action
+- link records back to the acting user where possible
+- protect all monetary fields with non-negative validation
+- use approval-state columns on estimations and vouchers
+
+The existing blueprint explicitly includes approval-state fields and relational links between users, estimations, and vouchers. 
+
+---
+
+## 6) Estimation Logic (Must Match Existing Blueprint)
+
+Use the existing Riyadh-focused productivity model and financial formula from the current Quantum Cube blueprint. The blueprint explicitly defines these constants and formulas. 
+
+### Productivity constants
+
+- `tiles = 12 sqm per day per team unit`
+- `paint = 25 sqm per day per team unit`
+- `gypsum = 15 sqm per day per team unit` 
+
+### Calculation model
+
+Use these formulas:
+
+```text
+P = max(2, ceil(A / 35) + 2)
+D = ceil(A / productivityFactor)
+
+Direct payroll     = (S_t + S_l) * P * D
+Logistics          = (C_tr + C_fd + C_ac) * P * D
+Indirect overhead  = (O_su + O_of + O_dp) * P * D
+Tool allocation    = (C_tl / 30) * D
+Material cost      = A * M
+Compliance cost    = (D_re + G_gv) * A
+
+Outflow_total      = sum(all costs)
+Bid_rec            = Outflow_total * (1 + P_m / 100)
+Net Yield          = Bid_rec - Outflow_total
+```
+
+These formulas are directly described in the current file. 
+
+### Estimator output
+
+Every estimate result must return:
+
+- `daysNeeded`
+- `totalPeople`
+- `breakdown`
+- `totalOutflow`
+- `recommendedBid`
+- `netYield`
+
+This output shape is consistent with the functional estimation API behavior described in the current blueprint. 
+
+---
+
+## 7) Authentication and Session Model
+
+Implement a real login/session system. The current blueprint expects privileged creator access and role-based mutation controls, but the production build must enforce this through the backend rather than client-only logic. 
+
+### Required auth behavior
+
+- verify credentials on the server
+- store only password hashes in the database
+- issue a secure session cookie
+- use middleware to protect creator pages and creator-only endpoints
+- verify role before every approval action
+
+### Required roles
+
+- `submitter`
+- `creator` 
+
+### Forbidden auth patterns
+
+- hardcoded creator password in React UI
+- client-side-only boolean admin checks
+- exposing creator secrets in the browser bundle
+- storing sensitive secrets in the repo
+
+The separation between server-side private vars and client-visible public vars is explicitly described in the Next.js env docs. 
+
+---
+
+## 8) Cloudinary Upload Rules
+
+Use a **real Cloudinary backend upload flow**. The Cloudinary docs state that server-side/backend uploads use authenticated methods and that the API secret should never be exposed in client-side code. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+### Required upload behavior
+
+- accept multipart file data
+- validate file exists
+- validate MIME type
+- validate file size
+- sanitize any optional metadata text
+- upload to Cloudinary on the server
+- store `secure_url` and upload metadata in the database
+
+### Allowed upload targets
+
+Use app-specific folders such as:
+- `quantum-cube/vouchers`
+
+That foldering is a design requirement for cleanliness and media organization; the source material confirms Cloudinary supports authenticated upload flows and API-based asset handling, though folder naming here is an implementation choice. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+### Forbidden upload behavior
+
+- exposing `CLOUDINARY_API_SECRET`
+- trusting file extension alone
+- storing voucher rows without media URLs
+- passing raw unsanitized user metadata into upload API parameters
+
+Cloudinary explicitly notes the need to validate and sanitize values included in API calls. [4](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+---
+
+## 9) PWA Rules (Production Installability)
+
+Quantum Cube must be a real PWA, not only a responsive website.
+
+### Required PWA assets
+
+- `public/manifest.json`
+- `public/sw.js`
+- installable icons
+- offline fallback page or offline-safe shell
+
+Current PWA references consistently describe the need for a manifest, service worker, proper icons, and install criteria over HTTPS. [6](https://cloudinary.com/documentation/cloudinary_sdks)[7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+### Manifest requirements
+
+Include at minimum:
+
+- `name`
+- `short_name`
+- `start_url`
+- `display`
+- `background_color`
+- `theme_color`
+- icon entries for required sizes
+
+These elements are explicitly shown in the PWA references. [7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+### Service worker requirements
+
+The service worker must:
+- cache application shell assets
+- handle offline behavior safely
+- version caches
+- avoid serving stale critical financial mutation responses
+- register on the client
+
+PWA references describe service workers as the basis for offline caching, background behavior, and request interception. [6](https://cloudinary.com/documentation/cloudinary_sdks)[10](https://cloudinary.com/documentation/client_side_uploading)[7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)
+
+### Suggested caching behavior
+
+Use:
+- **cache-first** for static versioned assets
+- **network-first** for live financial data and approval lists
+- **stale-while-revalidate** for non-critical content lists
+
+This matches the content-type-specific caching advice found across the PWA references. [7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+---
+
+## 10) Mobile-First Design System (Polished Production UI)
+
+Use the visual identity already defined in the current Quantum Cube blueprint: a **cyberpunk deep-dark mobile-first interface** with a constrained phone-width layout, neon accents, and high scanability. The current file explicitly defines the palette, layout constraint, and typography direction. 
+
+### Layout constraints
+
+- target a narrow phone-centered layout
+- keep the main content width around **440px**
+- use large touch targets of at least **48px**
+- optimize forms for thumb use
+- prioritize one-hand operation on mobile
+
+These constraints are explicitly described in the current blueprint. 
+
+### Visual language
+
+Adopt:
+- deep obsidian background
+- elevated translucent dark panels
+- neon indigo primary accent
+- hot pink action accent
+- lime/yellow-green signal color for important positive numbers or approval states
+
+These exact design directions and color references are contained in the existing file. 
+
+### Typography
+
+Use:
+- `Inter` or `Plus Jakarta Sans` for system and analytical UI
+- `Hind Siliguri` for Bangla-friendly rendering if bilingual mode is implemented
+
+These font directions appear in the current blueprint. 
+
+### Required UI components
+
+Implement polished mobile components for:
+
+- header shell
+- language toggle if multilingual mode is retained
+- estimator form card
+- result summary card
+- voucher capture/upload card
+- voucher list card
+- creator approval queue
+- authentication form
+- offline/install status messaging
+
+These component groups are directly implied by the current feature blueprint across estimator, voucher, and creator modules. 
+
+---
+
+## 11) Required Folder Structure
+
+Create the app with this structure:
+
+```text
+quantum-cube/
+├─ .gitignore
+├─ .env.example
+├─ package.json
+├─ vercel.json
+├─ jsconfig.json
+├─ public/
+│  ├─ manifest.json
+│  ├─ sw.js
+│  ├─ offline.html
+│  └─ icons/
+│     ├─ icon-192.png
+│     ├─ icon-512.png
+│     └─ maskable-512.png
+└─ src/
+   ├─ middleware.js
+   ├─ lib/
+   │  ├─ db.js
+   │  ├─ auth.js
+   │  ├─ cloudinary.js
+   │  ├─ calculations.js
+   │  ├─ validation.js
+   │  └─ constants.js
+   └─ app/
+      ├─ layout.js
+      ├─ page.js
+      ├─ creator/page.js
+      ├─ estimations/page.js
+      ├─ vouchers/page.js
+      └─ api/
+         ├─ auth/
+         │  ├─ login/route.js
+         │  └─ logout/route.js
+         ├─ estimate/route.js
+         ├─ estimations/
+         │  ├─ create/route.js
+         │  ├─ list/route.js
+         │  └─ approve/route.js
+         └─ vouchers/
+            ├─ upload/route.js
+            ├─ list/route.js
+            └─ approve/route.js
+```
+
+This structure follows the documented App Router + Route Handler model in Next.js. [9](https://vercel.com/docs/deployments)
+
+---
+
+## 12) Environment Variables
+
+Create `.env.example` with these keys:
+
+```env
+APP_NAME="Quantum Cube"
+POWERED_BY="EAY Quantum Technology"
+
+DATABASE_URL=""
+DATABASE_URL_UNPOOLED=""
+
+SESSION_SECRET=""
+CREATOR_EMAIL=""
+
+CLOUDINARY_CLOUD_NAME=""
+CLOUDINARY_API_KEY=""
+CLOUDINARY_API_SECRET=""
+
+NEXT_PUBLIC_APP_NAME="Quantum Cube"
+NEXT_PUBLIC_DEFAULT_LANGUAGE="en"
+```
+
+This variable split follows Next.js env behavior: server-only private vars remain unprefixed, and only `NEXT_PUBLIC_*` values may be exposed client-side. 
+
+---
+
+## 13) Dependency Requirements
+
+Use dependencies consistent with the documented stack:
+
+```json
+{
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@neondatabase/serverless": "^0.10.4",
+    "cloudinary": "^2.5.1",
+    "zod": "^3.23.8",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6"
+  }
+}
+```
+
+`@neondatabase/serverless` is directly recommended by Neon for App Router/serverless use, and Cloudinary backend SDKs are the documented server-side pattern for authenticated media handling. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+---
+
+## 14) API Response Standards
+
+### `POST /api/estimate`
+Return JSON shaped like:
+
+```json
+{
+  "success": true,
+  "analytics": {
+    "daysNeeded": 25,
+    "totalPeople": 11,
+    "breakdown": {
+      "laborCosts": "0.00",
+      "logisticsCosts": "0.00",
+      "indirectCosts": "0.00",
+      "toolsCosts": "0.00",
+      "materialsCost": "0.00",
+      "complianceCosts": "0.00"
+    },
+    "totalOutflow": "0.00",
+    "recommendedBid": "0.00",
+    "netYield": "0.00"
+  }
+}
+```
+
+This mirrors the current estimator API direction in the existing blueprint while keeping the formula grounded in your file’s explicit math model. 
+
+### `POST /api/vouchers/upload`
+Return:
+- success state
+- secure media URL
+- metadata
+- linked voucher record ID if persisted
+
+This reflects the voucher-driven media workflow described in the existing blueprint and the authenticated Cloudinary Upload API behavior. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+---
+
+## 15) Acceptance Criteria
+
+The build is complete only if all of the following are true:
+
+1. The app renders a polished mobile-first cyberpunk UI matching the current Quantum Cube design language. 
+2. Estimation inputs produce outputs using the Riyadh cost model defined in the current blueprint. 
+3. Estimations can be saved to Neon. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[2](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+4. Vouchers can be uploaded through a real backend flow and stored in Cloudinary. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[5](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+5. Voucher records persist in the database and reference uploaded asset URLs. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+6. Login is real and server-side, and creator-only routes are protected. 
+7. Approvals persist and are not merely client-side UI changes. The current blueprint already models approval state fields, so the production build must make them real. 
+8. The app has a working manifest and a registered service worker. [6](https://cloudinary.com/documentation/cloudinary_sdks)[7](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+9. No secrets are committed into the repo or shipped to the client. [3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+---
+
+## 16) Explicitly Forbidden Patterns
+
+Do **not** generate any of the following:
+
+- hardcoded creator credentials in frontend code
+- committed `.env` or secret-bearing files
+- fake upload buttons without real backend calls
+- fake approval toggles without DB persistence
+- direct client exposure of Cloudinary API secret
+- direct client exposure of `DATABASE_URL`
+- manifest icons defined as malformed markdown strings instead of valid asset paths or URLs
+
+These are precisely the kinds of weaknesses your earlier blueprint drafts were vulnerable to, and they are incompatible with the current Next.js, Neon, Cloudinary, and PWA guidance. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[8](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+---
+
+## 17) Final Output Expectations for the Coding Agent
+
+The coding agent must produce:
+
+1. full project structure
+2. all required source files
+3. real backend route handlers
+4. DB helper module
+5. Cloudinary helper module
+6. authentication/session utilities
+7. middleware protection
+8. manifest + service worker
+9. polished mobile-first UI pages
+10. deployment-ready `.env.example`
+11. SQL schema file
+12. no embedded secrets
+
+These expectations are directly consistent with the product architecture in your current file and the platform documentation accessed for this answer. [1](https://onedrive.live.com/personal/4962195d7c906216/_layouts/15/doc.aspx?resid=f43e7829-032d-4624-b4db-1ec5d3849d8a&cid=4962195d7c906216)[3](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)[6](https://cloudinary.com/documentation/cloudinary_sdks)
+
