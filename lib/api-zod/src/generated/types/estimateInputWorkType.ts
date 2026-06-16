@@ -13,4 +13,7 @@ export const EstimateInputWorkType = {
   tiles: 'tiles',
   paint: 'paint',
   gypsum: 'gypsum',
+  MEP: 'MEP',
+  civil: 'civil',
+  joinery: 'joinery',
 } as const;

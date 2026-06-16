@@ -1,0 +1,3 @@
+- [Zod v4 record syntax](zod-v4-record.md) — `z.record()` in Zod v4 requires 2 args: `z.record(z.string(), z.unknown())`
+- [DB schema rebuild order](db-schema-rebuild.md) — after any `lib/db` schema change, run `pnpm run typecheck:libs` before leaf packages or new columns won't appear in inferred types
+- [Advanced estimation engine](advanced-engine.md) — 7-layer engine fully implemented in `calculations.ts`; all 80+ input fields with Saudi/GCC risk logic, bid scenarios, and confidence scoring

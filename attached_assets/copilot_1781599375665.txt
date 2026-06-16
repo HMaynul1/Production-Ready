@@ -1,0 +1,1098 @@
+**Searching for relevant documents**  
+I’m starting by searching through files and emails for relevant documents on estimation models, particularly focusing on terms like "estimation mathematical model Riyadh localized" and "Quantum Cube."
+Absolutely — your current Quantum Cube estimate engine is a **good baseline**, but it is still a **first-layer estimating model**.
+
+Right now, your blueprint already covers:
+- work type (`tiles`, `paint`, `gypsum`),
+- area-driven productivity,
+- labor,
+- logistics,
+- indirect overhead,
+- tooling,
+- materials,
+- regulatory/retention costs,
+- and target margin. [1](https://www.stonehaven.ae/custominsights/ksa-benchmark-reports-2026)
+
+That means the current engine is strong as a **fast commercial bid calculator**, but it is **not yet a full project-controls estimation engine**. The external sources I found consistently say that stronger estimating in Saudi/GCC projects depends on more complete scope reviews, better cost breakdowns, explicit treatment of labor/equipment/productivity, stronger cost control linkage, and proper handling of local risks such as climate, logistics, imported materials, regulation, and financial risk. [2](https://firstbit.sa/en/blog/guides/construction-cost-estimating-and-control-in-saudi-arabia-techniques-tools-erp-best-practices/)[3](https://www.bhadanisrecordedlectures.com/blog/comprehensive-guide-to-quantity-surveying-best-practices-for-gcc-projects)[4](https://lynxcontracting.com/risk-management-in-saudi-construction/)[5](https://www.mdpi.com/2075-5309/15/5/687)
+
+## What I recommend: upgrade Quantum Cube into a 7-layer advanced estimate engine
+
+---
+
+### 1) Expand the estimate from “single total” to **multi-layer cost structure**
+Saudi/GCC guidance repeatedly emphasizes breaking estimates into **materials, labor, equipment, and contingencies**, while also accounting for regional challenges like extreme heat, imported materials, and logistics. Saudi-focused estimating guidance also identifies labor, materials, equipment, permits, and overhead as core estimate elements. [3](https://www.bhadanisrecordedlectures.com/blog/comprehensive-guide-to-quantity-surveying-best-practices-for-gcc-projects)[2](https://firstbit.sa/en/blog/guides/construction-cost-estimating-and-control-in-saudi-arabia-techniques-tools-erp-best-practices/)[6](https://www.halsimplify.com/knowledge-center/cost-estimation-construction-guide)
+
+**Recommended advanced cost buckets**
+1. **Direct material cost**
+2. **Direct labor cost**
+3. **Labor burden / payroll loading**
+4. **Equipment cost**
+5. **Temporary works / access cost**
+6. **Logistics and mobilization**
+7. **Site supervision and management**
+8. **Corporate overhead allocation**
+9. **Compliance / permits / insurance**
+10. **Risk contingency**
+11. **Escalation allowance**
+12. **Profit / markup**
+13. **Retention / withholding impact**
+14. **Cashflow financing cost**
+15. **Subcontract package cost**
+
+**New fields to add**
+- project phase
+- estimate class / confidence level
+- package / CSI-style cost category
+- location (Riyadh / Jeddah / Dammam / remote)
+- project type (residential / commercial / industrial / fit-out / infrastructure)
+- imported-material dependency
+- site access complexity
+- procurement lead-time class
+- temporary works requirement
+- subcontractor share %
+- insurance %
+- bond %
+- contingency %
+- escalation %
+- financing cost %
+- wastage %
+
+---
+
+### 2) Add **detailed labor estimating**, not just day-rate multiplication
+Recent labor-estimating guidance says robust labor estimates should be built from:
+- quantities,
+- production rates,
+- crew mix,
+- loaded labor rates,
+- payroll burden,
+- and project-specific conditions such as weather, height, phasing, overtime, occupied work, and crew availability. [7](https://constructionbids.ai/blog/labor-cost-estimation-construction-bids)
+
+Your current engine already includes technician salary, labor salary, and productivity factor, which is useful, but it should become more granular. [1](https://www.stonehaven.ae/custominsights/ksa-benchmark-reports-2026)
+
+**Recommended labor fields**
+- crew composition:
+  - foreman count
+  - technician count
+  - helper count
+  - laborer count
+- working shift type:
+  - standard
+  - split shift
+  - night shift
+  - overtime shift
+- loaded labor rate components:
+  - base wage
+  - overtime premium
+  - accommodation
+  - transport
+  - food
+  - visa / mobilization burden
+  - payroll admin burden
+  - insurance burden
+- labor productivity modifiers:
+  - height factor
+  - rework factor
+  - congestion factor
+  - weather/heat factor
+  - off-hours factor
+  - occupied-building factor
+  - skill shortage factor
+
+**Recommended labor formula**
+```text
+Activity Hours = Quantity / Base Productivity
+
+Adjusted Hours =
+Activity Hours
+× Weather Factor
+× Height Factor
+× Congestion Factor
+× Rework Factor
+× Shift Factor
+× Access Factor
+
+Loaded Labor Rate =
+Base Wage
++ Burden
++ Site Allowances
++ Transport
++ Food
++ Accommodation
++ Insurance
++ Payroll Overhead
+
+Labor Cost = Adjusted Hours × Loaded Labor Rate × Crew Mix
+```
+
+---
+
+### 3) Add **equipment and temporary works**, which your current model underweights
+Saudi/GCC cost guidance repeatedly highlights equipment, cooling, and specialized site conditions as important cost drivers. GCC quantity surveying guidance also recommends explicit segmentation for equipment and contingencies. [3](https://www.bhadanisrecordedlectures.com/blog/comprehensive-guide-to-quantity-surveying-best-practices-for-gcc-projects)[8](https://dtc.sa/article/factors-affecting-building-costs-saudi-arabia-2026/)
+
+**Recommended equipment fields**
+- equipment type
+- owned / rented
+- standby days
+- productive hours
+- fuel factor
+- maintenance factor
+- operator cost
+- idle allowance
+- delivery / demobilization cost
+
+**Recommended temporary works fields**
+- scaffolding
+- ladders / mobile towers
+- hoists
+- protection / masking
+- partitioning
+- temporary power
+- temporary lighting
+- temporary water
+- waste skips / disposal
+- traffic control / barricades
+
+**Recommended formulas**
+```text
+Equipment Cost =
+(Equipment Daily Rate × Planned Days)
++ Fuel
++ Operator
++ Delivery
++ Standby Allowance
+
+Temporary Works Cost =
+Access Systems + Protection + Temporary Utilities + Waste Handling
+```
+
+---
+
+### 4) Add **market and procurement intelligence**
+Saudi sources explicitly point to material price volatility, imported-material exposure, logistical challenges, and financial/economic risks as major cost drivers. The Saudi construction-cost factor study identifies project management/technical deficiencies, external-regulatory influences, and financial-economic risks as major components affecting cost performance. [9](https://www.hilarispublisher.com/open-access/analyzing-key-factors-affecting-construction-costs-in-saudi-arabia.pdf)[5](https://www.mdpi.com/2075-5309/15/5/687)
+
+**Recommended procurement fields**
+- quote date
+- vendor count
+- preferred supplier
+- lead time (days)
+- import dependency %
+- customs / border handling %
+- bulk discount %
+- wastage %
+- alternate material option
+- currency risk factor
+
+**Recommended controls**
+- lock supplier rates by validity date
+- separate “quoted cost” from “forecast cost”
+- apply escalation only after quote expiry
+- track material source:
+  - local
+  - GCC
+  - imported
+
+**Recommended formulas**
+```text
+Net Material Cost =
+(Base Unit Rate × Quantity × (1 + Wastage %))
+- Bulk Discount
+
+Forecast Material Cost =
+Net Material Cost × (1 + Escalation Factor)
+
+Delivered Material Cost =
+Forecast Material Cost
++ Freight
++ Handling
++ Import/Customs
++ Site Offloading
+```
+
+---
+
+### 5) Add **Saudi-specific risk and climate logic**
+Saudi construction risk guidance explicitly identifies:
+- supply-chain risks,
+- weather/environmental risks such as extreme heat and sandstorms,
+- labor/productivity risks,
+- and financial/contractual risks as key project risk categories. [4](https://lynxcontracting.com/risk-management-in-saudi-construction/)[5](https://www.mdpi.com/2075-5309/15/5/687)
+
+Your blueprint already mentions high-temperature hazard logic in the YUSRA AI persona section, so an advanced engine should connect this directly to estimating. [1](https://www.stonehaven.ae/custominsights/ksa-benchmark-reports-2026)
+
+**Recommended risk inputs**
+- peak summer execution? (yes/no)
+- exposed external works? (yes/no)
+- indoor conditioned space? (yes/no)
+- sandstorm disruption risk
+- material delay risk
+- design change risk
+- payment delay risk
+- subcontractor reliability score
+- complexity score
+- drawing completeness score
+
+**Recommended risk outputs**
+- schedule risk score
+- cost risk score
+- contingency recommendation
+- heat productivity impact %
+- probability-weighted cost allowance
+
+**Recommended risk logic**
+```text
+Risk Allowance =
+Σ (Risk Probability × Risk Cost Impact)
+
+Adjusted Productivity =
+Base Productivity × Weather Modifier × Site Complexity Modifier
+```
+
+---
+
+### 6) Add **schedule-driven estimating**
+Strong cost control practice is connected to tracking actuals, reviewing changes, updating forecasts, and identifying deviations early. That means your engine should not only output a bid total — it should generate a **time-phased estimate**. [2](https://firstbit.sa/en/blog/guides/construction-cost-estimating-and-control-in-saudi-arabia-techniques-tools-erp-best-practices/)
+
+**Recommended schedule fields**
+- planned start date
+- working calendar
+- crew availability by week
+- procurement lead dates
+- long-lead item flag
+- milestone billing dates
+- float / buffer days
+- acceleration option
+- overtime recovery option
+
+**Recommended outputs**
+- duration forecast
+- manpower histogram
+- monthly cost curve
+- cashflow projection
+- early warning on labor peak
+- delayed procurement impact
+
+**Recommended formulas**
+```text
+Weekly Production = Crew Capacity × Productivity Modifier
+Duration = Quantity / Weekly Production
+
+Monthly Cash Requirement =
+Material Commitments
++ Labor Burn
++ Equipment Burn
++ Indirect Burn
++ Retention Impact
+```
+
+---
+
+### 7) Add **commercial intelligence and bid strategy**
+The current model computes `recommended market bid` with a simple margin uplift. [1](https://www.stonehaven.ae/custominsights/ksa-benchmark-reports-2026)  
+That is useful — but for a stronger commercial engine, the pricing strategy should also consider:
+- estimate confidence,
+- competition intensity,
+- procurement route,
+- payment terms,
+- and risk exposure.
+
+**Recommended commercial fields**
+- bid type:
+  - lump sum
+  - unit rate
+  - cost-plus
+- client type:
+  - private
+  - public
+  - developer
+  - fit-out interior client
+- payment cycle days
+- retention %
+- advance payment %
+- warranty reserve %
+- competition level
+- target win probability
+- minimum acceptable margin
+- strategic markup
+
+**Recommended output prices**
+- cost-only
+- internal target sell price
+- strategic bid price
+- aggressive bid price
+- protected margin bid price
+
+**Recommended pricing logic**
+```text
+Bid Strategy Price =
+Total Cost
++ Risk Allowance
++ Financing Cost
++ Warranty Reserve
++ Target Margin
++ Competitive Adjustment
+```
+
+---
+
+## The most valuable new fields to add first (best ROI)
+If you want the **highest impact quickly**, I would prioritize these 20 new fields first:
+
+```text
+1. Crew mix
+2. Loaded labor burden %
+3. Overtime factor
+4. Weather / heat productivity factor
+5. Access difficulty factor
+6. Height factor
+7. Rework allowance %
+8. Material wastage %
+9. Equipment cost
+10. Temporary works cost
+11. Procurement lead time
+12. Import dependency %
+13. Escalation %
+14. Contingency %
+15. Insurance %
+16. Bonds / guarantees %
+17. Payment delay / financing cost %
+18. Estimate confidence score
+19. Site logistics complexity score
+20. Subcontract package cost
+```
+
+These additions are directly aligned with the kinds of cost drivers and risk areas highlighted in the Saudi/GCC materials and are the fastest way to make your engine materially more realistic. [5](https://www.mdpi.com/2075-5309/15/5/687)[3](https://www.bhadanisrecordedlectures.com/blog/comprehensive-guide-to-quantity-surveying-best-practices-for-gcc-projects)[4](https://lynxcontracting.com/risk-management-in-saudi-construction/)[7](https://constructionbids.ai/blog/labor-cost-estimation-construction-bids)
+
+---
+
+## Best-practice advanced outputs your engine should produce
+I recommend your new engine produce **all** of these outputs in one run:
+
+- total direct cost
+- total indirect cost
+- total risk allowance
+- total escalation allowance
+- total financing impact
+- cost per sqm
+- labor hours by trade
+- manpower requirement by week
+- material requirement by package
+- equipment plan
+- contingency sensitivity
+- best-case / expected / worst-case price
+- internal target sell price
+- final recommended bid price
+- estimate confidence score
+- top 10 cost drivers
+- top 5 risk flags
+
+---
+
+## Recommended next version name
+I’d position the new engine as:
+
+```text
+Quantum Cube Estimation Engine v2.0
+“Riyadh Adaptive Risk-Weighted Project Controls Estimator”
+```
+
+If you want, I can do the **next step immediately** and draft the **full advanced field schema + formulas + database columns** for this upgraded estimation engine in a single production-style spec block.
+
+
+
+
+
+QUANTUM CUBE — PROPOSED PRODUCTION SPEC
+ADVANCED ESTIMATION ENGINE v2.0
+("Riyadh Adaptive Risk-Weighted Project Controls Estimator")
+
+IMPORTANT NOTE
+- This is a PROPOSED production-style schema/spec for upgrading your current Quantum Cube engine. It extends your existing blueprint, which already defines work type, area-based productivity, labor, logistics, tooling, indirects, materials, retention, compliance, and target margin. [1](https://www.postman.com/cloudinaryteam/programmable-media/documentation/y1hu9jw/upload-api)
+- The added structure below is recommended because the sources explicitly identify stronger estimating practice as requiring more complete cost breakdowns, stronger labor/equipment treatment, contingencies, cost control linkage, climate/logistics/regulatory handling, and financial/economic risk treatment in Saudi/GCC construction. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+- Wherever a line says “Suggested formula” or “Suggested field”, that line is my implementation recommendation built from the cost drivers and estimating practices explicitly discussed in the sources; it is not quoted directly from a single source. The source citations attached to those lines support the inclusion of those drivers, not the exact formula wording. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+
+================================================================================
+1) DESIGN GOAL OF THE UPGRADED ENGINE
+================================================================================
+Purpose:
+- Transform the current fast bid calculator into a multi-layer estimating + risk + cost-control engine suitable for Riyadh/Saudi project pricing, cashflow visibility, and approval-ready commercial analysis. This direction matches the source emphasis on stronger estimating methods, cost monitoring, risk treatment, and Saudi-specific cost drivers. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[5](https://cloudinary.com/documentation/client_side_uploading)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+
+Primary outputs:
+- Direct cost baseline. Suggested output. Supported by source themes around detailed cost segmentation. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)
+- Indirect cost baseline. Suggested output. Supported by source references to overhead/permits/insurance/cost control. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+- Risk allowance and contingency recommendation. Suggested output. Supported by source references to weather, supply chain, financial and regulatory risk. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)
+- Escalation allowance for long-lead or future execution. Suggested output. Supported by source references to rising input costs, price volatility, and changing market conditions. [8](https://cloudinary.com/documentation/cloudinary_sdks)[9](https://dev.to/preecha/7-api-security-lessons-from-vercels-2026-breach-2d1c)[10](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables)
+- Recommended bid range (aggressive / target / protected). Suggested output. Supported by source emphasis on avoiding underbids and margin erosion. [10](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables)[11](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+- Schedule-aware manpower/cashflow view. Suggested output. Supported by source emphasis on connecting estimating with cost control and live forecasting. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[12](https://vercel.com/docs/deployments)
+
+
+================================================================================
+2) ENGINE LAYERS
+================================================================================
+LAYER A — PROJECT IDENTITY & ESTIMATE GOVERNANCE
+Rationale:
+- Sources emphasize that estimate quality depends on scope definition, project type, location, and project-stage discipline. [6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+Suggested fields:
+- estimate_id
+- estimate_code
+- estimate_version
+- parent_estimate_id
+- estimate_class               (conceptual / preliminary / detailed / bid / change order)
+- estimate_confidence_score    (0-100)
+- project_title
+- project_type                 (residential / commercial / industrial / infrastructure / fit-out)
+- execution_city               (Riyadh / Jeddah / Dammam / Jubail / Remote)
+- project_location_zone
+- client_type                  (private / public / developer / internal)
+- contract_type                (lump_sum / unit_rate / cost_plus / GMP)
+- currency_code
+- tax_profile
+- pricing_basis_date
+- planned_start_date
+- execution_duration_days
+- working_calendar_type
+- submitted_by_user_id
+- prepared_by_name
+- reviewed_by_name
+- approval_state
+
+Suggested formula:
+- Confidence-Weighted Risk Multiplier = base_risk_multiplier × (1 + (1 - estimate_confidence_score/100))
+  Suggested implementation formula; supported by source emphasis that estimate reliability changes with estimate quality and risk exposure, but the exact equation is a design recommendation. [6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+
+LAYER B — SCOPE, QUANTITY, AND PACKAGE BREAKDOWN
+Rationale:
+- Quantity surveying and estimating guidance stresses detailed cost estimation, BOQ preparation, and segmented budgeting by package. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+Suggested fields:
+- line_item_id
+- estimate_id
+- package_code
+- package_name
+- trade_code
+- work_scope_type              (tiles / paint / gypsum / MEP / civil / joinery / etc.)
+- boq_item_code
+- activity_name
+- unit_of_measure              (sqm / lm / nos / m3 / hr / day / lot)
+- quantity_base
+- quantity_wastage_pct
+- quantity_adjusted
+- design_complexity_score
+- specification_grade
+- imported_material_dependency_pct
+- substitution_allowed_flag
+- drawing_completeness_score
+
+Suggested formula:
+- quantity_adjusted = quantity_base × (1 + quantity_wastage_pct)
+  Suggested implementation formula; supported by source emphasis on detailed quantity-based estimating and material risk/wastage sensitivity, but exact equation is my recommendation. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+
+LAYER C — LABOR ENGINE
+Rationale:
+- Labor-estimating guidance explicitly states that labor estimates should use quantities, production rates, crew mix, loaded labor rates, burden, and project conditions such as weather, height, phasing, overtime, occupied work, and crew availability. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+Suggested fields:
+- labor_profile_id
+- line_item_id
+- crew_template_name
+- foreman_count
+- technician_count
+- helper_count
+- laborer_count
+- specialist_count
+- base_productivity_per_crew_day
+- labor_shift_type             (normal / split / night / overtime)
+- workface_access_factor
+- congestion_factor
+- height_factor
+- rework_factor
+- weather_heat_factor
+- phasing_factor
+- occupied_facility_factor
+- crew_availability_factor
+- overtime_factor
+- absenteeism_factor
+- base_wage_foreman_day
+- base_wage_technician_day
+- base_wage_helper_day
+- base_wage_laborer_day
+- payroll_burden_pct
+- insurance_burden_pct
+- food_cost_person_day
+- transport_cost_person_day
+- accommodation_cost_person_day
+- visa_mobilization_burden_person
+- supervision_loading_pct
+- loaded_labor_cost_total
+- labor_hours_total
+- labor_days_total
+
+Suggested formulas:
+- base_activity_hours = quantity_adjusted / base_productivity_per_crew_day
+  Suggested implementation formula based on source requirement for quantity + production rate estimating. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+- adjusted_activity_hours =
+  base_activity_hours
+  × workface_access_factor
+  × congestion_factor
+  × height_factor
+  × rework_factor
+  × weather_heat_factor
+  × phasing_factor
+  × occupied_facility_factor
+  × crew_availability_factor
+  × overtime_factor
+  × absenteeism_factor
+  Suggested implementation formula based on the labor-condition factors explicitly listed in the labor-estimating source. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+- loaded_daily_rate_role =
+  base_wage_role_day
+  + (base_wage_role_day × payroll_burden_pct)
+  + (base_wage_role_day × insurance_burden_pct)
+  + food_cost_person_day
+  + transport_cost_person_day
+  + accommodation_cost_person_day
+  Suggested implementation formula based on source references to loaded labor rates, burden, and project-specific conditions. Exact structure is my recommendation. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+- loaded_labor_cost_total =
+  Σ(adjusted_role_hours × loaded_hourly_rate_role)
+  Suggested implementation formula. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+
+LAYER D — MATERIAL & PROCUREMENT ENGINE
+Rationale:
+- Saudi/GCC sources emphasize construction material price volatility, imported-material exposure, capacity constraints, logistics, and market-rate shifts. [8](https://cloudinary.com/documentation/cloudinary_sdks)[14](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+
+Suggested fields:
+- material_profile_id
+- line_item_id
+- material_code
+- material_name
+- source_type                  (local / GCC / imported)
+- base_unit_rate
+- quotation_unit_rate
+- quote_valid_until
+- lead_time_days
+- vendor_count
+- preferred_vendor
+- freight_cost_total
+- customs_cost_total
+- handling_cost_total
+- site_offloading_cost_total
+- material_wastage_pct
+- bulk_discount_pct
+- escalation_pct
+- currency_risk_pct
+- delivery_risk_factor
+- net_material_cost
+- delivered_material_cost
+- forecast_material_cost
+
+Suggested formulas:
+- net_material_cost =
+  quantity_adjusted × quotation_unit_rate × (1 + material_wastage_pct) × (1 - bulk_discount_pct)
+  Suggested implementation formula supported by source emphasis on material costs, volatility, and regional supply/logistics challenges. Exact structure is my recommendation. [15](https://nextjs.org/docs/app/getting-started/route-handlers)[14](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[8](https://cloudinary.com/documentation/cloudinary_sdks)
+- delivered_material_cost =
+  net_material_cost + freight_cost_total + customs_cost_total + handling_cost_total + site_offloading_cost_total
+  Suggested implementation formula supported by source references to logistics, imports, and supply-chain cost exposure. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[14](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)
+- forecast_material_cost =
+  delivered_material_cost × (1 + escalation_pct + currency_risk_pct)
+  Suggested implementation formula supported by source references to cost movement, volatility, and financial/economic risk. [8](https://cloudinary.com/documentation/cloudinary_sdks)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+
+LAYER E — EQUIPMENT, TEMPORARY WORKS, AND SITE LOGISTICS
+Rationale:
+- GCC and Saudi cost sources repeatedly call out equipment, specialist infrastructure, transportation/logistics, and location effects as material cost drivers. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+
+Suggested fields:
+- equipment_profile_id
+- line_item_id
+- equipment_type
+- owned_or_rented
+- daily_rate
+- productive_days
+- standby_days
+- operator_daily_rate
+- fuel_cost_day
+- maintenance_cost_day
+- delivery_cost
+- demobilization_cost
+- idle_factor
+- temporary_access_cost
+- scaffolding_cost
+- masking_protection_cost
+- temporary_power_cost
+- temporary_water_cost
+- waste_disposal_cost
+- traffic_control_cost
+- site_logistics_complexity_score
+- logistics_cost_total
+- equipment_cost_total
+- temporary_works_cost_total
+
+Suggested formulas:
+- equipment_cost_total =
+  (daily_rate × productive_days)
+  + (daily_rate × standby_days × idle_factor)
+  + (operator_daily_rate × productive_days)
+  + (fuel_cost_day × productive_days)
+  + (maintenance_cost_day × productive_days)
+  + delivery_cost
+  + demobilization_cost
+  Suggested implementation formula; source support exists for explicit equipment/logistics treatment, while the exact equation is my recommendation. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+- temporary_works_cost_total =
+  temporary_access_cost
+  + scaffolding_cost
+  + masking_protection_cost
+  + temporary_power_cost
+  + temporary_water_cost
+  + waste_disposal_cost
+  + traffic_control_cost
+  Suggested implementation formula. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+
+
+LAYER F — INDIRECT COST, COMPLIANCE, COMMERCIAL, AND FINANCIAL LOADINGS
+Rationale:
+- Saudi construction estimating guidance explicitly references permits, overhead, compliance, insurance, financial/economic risk, and broader cost-control needs. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Suggested fields:
+- commercial_profile_id
+- estimate_id
+- supervisor_cost_day
+- office_cost_day
+- depreciation_cost_day
+- quality_cost_pct
+- HSE_cost_pct
+- permit_cost_total
+- municipality_cost_total
+- insurance_pct
+- bond_guarantee_pct
+- retention_pct
+- warranty_reserve_pct
+- financing_cost_pct
+- payment_cycle_days
+- cashflow_stress_factor
+- corporate_overhead_pct
+- markup_target_pct
+- strategic_markup_adj_pct
+- minimum_acceptable_margin_pct
+- aggressive_bid_adj_pct
+- protected_bid_adj_pct
+
+Suggested formulas:
+- indirect_site_cost_total =
+  (supervisor_cost_day + office_cost_day + depreciation_cost_day) × execution_duration_days
+  Suggested implementation formula. Your current blueprint already uses supervisor/office/depreciation style indirects, and the external sources support indirect/overhead treatment. [1](https://www.postman.com/cloudinaryteam/programmable-media/documentation/y1hu9jw/upload-api)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+- compliance_cost_total =
+  permit_cost_total + municipality_cost_total + (base_cost × HSE_cost_pct) + (base_cost × quality_cost_pct)
+  Suggested implementation formula supported by source references to permits/compliance/controls. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)
+- financial_loading_total =
+  (base_cost × insurance_pct)
+  + (base_cost × bond_guarantee_pct)
+  + (base_cost × warranty_reserve_pct)
+  + (base_cost × financing_cost_pct × cashflow_stress_factor)
+  Suggested implementation formula supported by source references to financial/economic risks and commercial controls. [5](https://cloudinary.com/documentation/client_side_uploading)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)
+
+
+LAYER G — RISK, CONTINGENCY, ESCALATION, AND BID STRATEGY
+Rationale:
+- Saudi risk guidance identifies supply-chain risk, weather/environment risk, labor/productivity risk, and contractual/financial risk as major risk categories. The Saudi cost-factor study identifies project management/technical deficiencies, external/regulatory influences, and financial/economic risks as key components. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Suggested fields:
+- risk_profile_id
+- estimate_id
+- weather_risk_score
+- sandstorm_risk_score
+- extreme_heat_score
+- supply_chain_risk_score
+- import_delay_risk_score
+- design_change_risk_score
+- drawing_deficiency_risk_score
+- labor_shortage_risk_score
+- subcontractor_reliability_score
+- client_payment_risk_score
+- regulatory_risk_score
+- technical_complexity_risk_score
+- project_management_risk_score
+- contingency_pct
+- escalation_pct_global
+- risk_allowance_total
+- contingency_total
+- escalation_total
+- optimistic_total
+- expected_total
+- pessimistic_total
+
+Suggested formulas:
+- risk_weighted_contingency_pct =
+  weighted_sum(weather_risk_score, supply_chain_risk_score, design_change_risk_score, labor_shortage_risk_score, regulatory_risk_score, financial_risk_score)
+  Suggested implementation formula; sources support these risk drivers, but the exact weighted model is a design recommendation. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)
+- contingency_total = base_cost × contingency_pct
+  Suggested implementation formula supported by source references to contingency and regional risk treatment. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[10](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables)
+- escalation_total = cost_subject_to_escalation × escalation_pct_global
+  Suggested implementation formula supported by source references to input-price movement and future cost pressure. [8](https://cloudinary.com/documentation/cloudinary_sdks)[9](https://dev.to/preecha/7-api-security-lessons-from-vercels-2026-breach-2d1c)[10](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables)
+- expected_total =
+  direct_cost_total + indirect_cost_total + compliance_cost_total + financial_loading_total + contingency_total + escalation_total
+  Suggested implementation formula. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[12](https://vercel.com/docs/deployments)
+- optimistic_total = expected_total × 0.97
+  Suggested scenario placeholder only; this exact coefficient is a design suggestion, not source-derived.
+- pessimistic_total = expected_total × 1.08
+  Suggested scenario placeholder only; this exact coefficient is a design suggestion, not source-derived.
+- aggressive_bid_price = expected_total × (1 + aggressive_bid_adj_pct)
+  Suggested implementation formula.
+- target_bid_price = expected_total × (1 + markup_target_pct + strategic_markup_adj_pct)
+  Suggested implementation formula.
+- protected_bid_price = expected_total × (1 + protected_bid_adj_pct + markup_target_pct)
+  Suggested implementation formula.
+
+
+================================================================================
+3) MASTER ENGINE CALCULATION ORDER
+================================================================================
+Step 01:
+- Read project governance + estimate class + location + work packages. Recommended process order based on source emphasis on scope/context first. [6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+Step 02:
+- Expand quantities by package and wastage. Recommended process step. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+Step 03:
+- Calculate labor hours and loaded labor cost using quantity, production rate, crew mix, burden, and project conditions. This step directly follows the labor-estimating guidance. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+Step 04:
+- Calculate delivered material cost and forecast material cost using quote, lead time, source, logistics, and escalation. Recommended process. [8](https://cloudinary.com/documentation/cloudinary_sdks)[14](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+
+Step 05:
+- Calculate equipment, temporary works, and site logistics cost. Recommended process. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+
+Step 06:
+- Calculate indirects, compliance, and financial loadings. Recommended process. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Step 07:
+- Assess risk profile, contingency, and escalation. Recommended process. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Step 08:
+- Produce cost scenarios and bid strategies. Recommended process. [10](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables)[11](https://value1.shop/tutorials/nextjs-env-vars-vercel/)
+
+
+================================================================================
+4) RECOMMENDED OUTPUTS
+================================================================================
+Engine outputs:
+- quantity_adjusted_total
+- labor_hours_total
+- labor_cost_total
+- material_cost_total
+- equipment_cost_total
+- temporary_works_cost_total
+- logistics_cost_total
+- direct_cost_total
+- indirect_cost_total
+- compliance_cost_total
+- financial_loading_total
+- contingency_total
+- escalation_total
+- expected_total_cost
+- aggressive_bid_price
+- target_bid_price
+- protected_bid_price
+- cost_per_sqm
+- duration_forecast_days
+- manpower_peak
+- top_cost_driver_1..10
+- top_risk_flag_1..5
+
+Suggested formulas:
+- direct_cost_total =
+  labor_cost_total + material_cost_total + equipment_cost_total + temporary_works_cost_total + logistics_cost_total
+  Suggested implementation formula. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)
+- total_project_cost_before_markup =
+  direct_cost_total + indirect_cost_total + compliance_cost_total + financial_loading_total + contingency_total + escalation_total
+  Suggested implementation formula. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[12](https://vercel.com/docs/deployments)
+- cost_per_sqm = total_project_cost_before_markup / net_area_sqm
+  Suggested implementation formula.
+- target_bid_price =
+  total_project_cost_before_markup × (1 + markup_target_pct + strategic_markup_adj_pct)
+  Suggested implementation formula.
+
+
+================================================================================
+5) PROPOSED DATABASE COLUMN SET
+================================================================================
+
+A. TABLE: estimation_headers
+Purpose:
+- Master record for one estimate version and project-level commercial context. Recommended schema. Supported by existing Quantum Cube estimate/user model plus source emphasis on estimate class, location, and project controls. [1](https://www.postman.com/cloudinaryteam/programmable-media/documentation/y1hu9jw/upload-api)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)
+
+Columns:
+- estimation_id BIGSERIAL PRIMARY KEY
+- estimation_code VARCHAR(64) UNIQUE NOT NULL
+- estimation_version INT NOT NULL DEFAULT 1
+- parent_estimation_id BIGINT NULL
+- estimate_class VARCHAR(32) NOT NULL
+- estimate_confidence_score NUMERIC(5,2) NOT NULL DEFAULT 70
+- project_title VARCHAR(255) NOT NULL
+- project_type VARCHAR(64) NOT NULL
+- execution_city VARCHAR(64) NOT NULL
+- project_location_zone VARCHAR(128) NULL
+- client_type VARCHAR(64) NOT NULL
+- contract_type VARCHAR(32) NOT NULL
+- currency_code VARCHAR(8) NOT NULL DEFAULT 'SAR'
+- tax_profile VARCHAR(64) NULL
+- pricing_basis_date DATE NOT NULL
+- planned_start_date DATE NULL
+- execution_duration_days INT NULL
+- working_calendar_type VARCHAR(64) NULL
+- submitted_by_user_id BIGINT NULL
+- prepared_by_name VARCHAR(255) NULL
+- reviewed_by_name VARCHAR(255) NULL
+- approval_state VARCHAR(64) NOT NULL DEFAULT 'Pending Approval'
+- notes TEXT NULL
+- created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+- updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+
+B. TABLE: estimation_scope_items
+Purpose:
+- Quantity-driven package and activity breakdown. Recommended schema. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[13](https://www.authgear.com/post/nextjs-security-best-practices/)
+
+Columns:
+- scope_item_id BIGSERIAL PRIMARY KEY
+- estimation_id BIGINT NOT NULL REFERENCES estimation_headers(estimation_id) ON DELETE CASCADE
+- package_code VARCHAR(64) NOT NULL
+- package_name VARCHAR(255) NOT NULL
+- trade_code VARCHAR(64) NULL
+- work_scope_type VARCHAR(64) NOT NULL
+- boq_item_code VARCHAR(64) NULL
+- activity_name VARCHAR(255) NOT NULL
+- unit_of_measure VARCHAR(32) NOT NULL
+- quantity_base NUMERIC(14,3) NOT NULL
+- quantity_wastage_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- quantity_adjusted NUMERIC(14,3) NOT NULL
+- design_complexity_score NUMERIC(5,2) NOT NULL DEFAULT 1
+- specification_grade VARCHAR(64) NULL
+- imported_material_dependency_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- substitution_allowed_flag BOOLEAN NOT NULL DEFAULT FALSE
+- drawing_completeness_score NUMERIC(5,2) NOT NULL DEFAULT 100
+
+C. TABLE: estimation_labor_profiles
+Purpose:
+- Crew, burden, and productivity modifiers. Recommended schema. [7](https://web-capstone-docs.neuefische.de/additional-libraries/cloudinary)
+
+Columns:
+- labor_profile_id BIGSERIAL PRIMARY KEY
+- scope_item_id BIGINT NOT NULL REFERENCES estimation_scope_items(scope_item_id) ON DELETE CASCADE
+- crew_template_name VARCHAR(128) NULL
+- foreman_count NUMERIC(8,2) NOT NULL DEFAULT 0
+- technician_count NUMERIC(8,2) NOT NULL DEFAULT 0
+- helper_count NUMERIC(8,2) NOT NULL DEFAULT 0
+- laborer_count NUMERIC(8,2) NOT NULL DEFAULT 0
+- specialist_count NUMERIC(8,2) NOT NULL DEFAULT 0
+- base_productivity_per_crew_day NUMERIC(14,4) NOT NULL
+- labor_shift_type VARCHAR(32) NOT NULL DEFAULT 'normal'
+- workface_access_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- congestion_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- height_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- rework_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- weather_heat_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- phasing_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- occupied_facility_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- crew_availability_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- overtime_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- absenteeism_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- base_wage_foreman_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- base_wage_technician_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- base_wage_helper_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- base_wage_laborer_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- payroll_burden_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- insurance_burden_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- food_cost_person_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- transport_cost_person_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- accommodation_cost_person_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- visa_mobilization_burden_person NUMERIC(12,2) NOT NULL DEFAULT 0
+- supervision_loading_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- labor_hours_total NUMERIC(14,3) NOT NULL DEFAULT 0
+- labor_days_total NUMERIC(14,3) NOT NULL DEFAULT 0
+- loaded_labor_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+
+D. TABLE: estimation_material_profiles
+Purpose:
+- Quote, source, logistics, and escalation treatment. Recommended schema. [8](https://cloudinary.com/documentation/cloudinary_sdks)[14](https://borstch.com/blog/development/managing-environment-variables-in-nextjs-14)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)
+
+Columns:
+- material_profile_id BIGSERIAL PRIMARY KEY
+- scope_item_id BIGINT NOT NULL REFERENCES estimation_scope_items(scope_item_id) ON DELETE CASCADE
+- material_code VARCHAR(64) NULL
+- material_name VARCHAR(255) NOT NULL
+- source_type VARCHAR(32) NOT NULL
+- base_unit_rate NUMERIC(12,4) NOT NULL DEFAULT 0
+- quotation_unit_rate NUMERIC(12,4) NOT NULL DEFAULT 0
+- quote_valid_until DATE NULL
+- lead_time_days INT NOT NULL DEFAULT 0
+- vendor_count INT NOT NULL DEFAULT 1
+- preferred_vendor VARCHAR(255) NULL
+- freight_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- customs_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- handling_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- site_offloading_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- material_wastage_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- bulk_discount_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- escalation_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- currency_risk_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- delivery_risk_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- net_material_cost NUMERIC(14,2) NOT NULL DEFAULT 0
+- delivered_material_cost NUMERIC(14,2) NOT NULL DEFAULT 0
+- forecast_material_cost NUMERIC(14,2) NOT NULL DEFAULT 0
+
+E. TABLE: estimation_equipment_profiles
+Purpose:
+- Equipment, temporary works, and site logistics. Recommended schema. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[15](https://nextjs.org/docs/app/getting-started/route-handlers)
+
+Columns:
+- equipment_profile_id BIGSERIAL PRIMARY KEY
+- scope_item_id BIGINT NOT NULL REFERENCES estimation_scope_items(scope_item_id) ON DELETE CASCADE
+- equipment_type VARCHAR(128) NOT NULL
+- owned_or_rented VARCHAR(16) NOT NULL
+- daily_rate NUMERIC(12,2) NOT NULL DEFAULT 0
+- productive_days NUMERIC(12,2) NOT NULL DEFAULT 0
+- standby_days NUMERIC(12,2) NOT NULL DEFAULT 0
+- operator_daily_rate NUMERIC(12,2) NOT NULL DEFAULT 0
+- fuel_cost_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- maintenance_cost_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- demobilization_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- idle_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- temporary_access_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- scaffolding_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- masking_protection_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- temporary_power_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- temporary_water_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- waste_disposal_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- traffic_control_cost NUMERIC(12,2) NOT NULL DEFAULT 0
+- site_logistics_complexity_score NUMERIC(5,2) NOT NULL DEFAULT 1
+- logistics_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- equipment_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- temporary_works_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+
+F. TABLE: estimation_commercial_profiles
+Purpose:
+- Indirects, compliance, financing, and markup. Recommended schema. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Columns:
+- commercial_profile_id BIGSERIAL PRIMARY KEY
+- estimation_id BIGINT NOT NULL REFERENCES estimation_headers(estimation_id) ON DELETE CASCADE
+- supervisor_cost_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- office_cost_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- depreciation_cost_day NUMERIC(12,2) NOT NULL DEFAULT 0
+- quality_cost_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- hse_cost_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- permit_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- municipality_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- insurance_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- bond_guarantee_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- retention_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- warranty_reserve_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- financing_cost_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- payment_cycle_days INT NOT NULL DEFAULT 30
+- cashflow_stress_factor NUMERIC(8,4) NOT NULL DEFAULT 1
+- corporate_overhead_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- markup_target_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- strategic_markup_adj_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- minimum_acceptable_margin_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- aggressive_bid_adj_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- protected_bid_adj_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+
+G. TABLE: estimation_risk_profiles
+Purpose:
+- Formal risk/contingency/escalation treatment. Recommended schema. [4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[5](https://cloudinary.com/documentation/client_side_uploading)
+
+Columns:
+- risk_profile_id BIGSERIAL PRIMARY KEY
+- estimation_id BIGINT NOT NULL REFERENCES estimation_headers(estimation_id) ON DELETE CASCADE
+- weather_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- sandstorm_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- extreme_heat_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- supply_chain_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- import_delay_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- design_change_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- drawing_deficiency_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- labor_shortage_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- subcontractor_reliability_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- client_payment_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- regulatory_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- technical_complexity_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- project_management_risk_score NUMERIC(5,2) NOT NULL DEFAULT 0
+- contingency_pct NUMERIC(8,4) NOT NULL DEFAULT 0
+- escalation_pct_global NUMERIC(8,4) NOT NULL DEFAULT 0
+- risk_allowance_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- contingency_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- escalation_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- optimistic_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- expected_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- pessimistic_total NUMERIC(14,2) NOT NULL DEFAULT 0
+
+H. TABLE: estimation_summary_outputs
+Purpose:
+- Freeze commercial results for approval, dashboards, and audit. Recommended schema. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[12](https://vercel.com/docs/deployments)
+
+Columns:
+- summary_id BIGSERIAL PRIMARY KEY
+- estimation_id BIGINT NOT NULL REFERENCES estimation_headers(estimation_id) ON DELETE CASCADE
+- quantity_adjusted_total NUMERIC(14,3) NOT NULL DEFAULT 0
+- labor_hours_total NUMERIC(14,3) NOT NULL DEFAULT 0
+- labor_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- material_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- equipment_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- temporary_works_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- logistics_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- direct_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- indirect_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- compliance_cost_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- financial_loading_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- contingency_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- escalation_total NUMERIC(14,2) NOT NULL DEFAULT 0
+- expected_total_cost NUMERIC(14,2) NOT NULL DEFAULT 0
+- aggressive_bid_price NUMERIC(14,2) NOT NULL DEFAULT 0
+- target_bid_price NUMERIC(14,2) NOT NULL DEFAULT 0
+- protected_bid_price NUMERIC(14,2) NOT NULL DEFAULT 0
+- cost_per_sqm NUMERIC(12,2) NOT NULL DEFAULT 0
+- duration_forecast_days NUMERIC(12,2) NOT NULL DEFAULT 0
+- manpower_peak NUMERIC(12,2) NOT NULL DEFAULT 0
+- top_cost_drivers JSONB NULL
+- top_risk_flags JSONB NULL
+- generated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+
+
+================================================================================
+6) RECOMMENDED INDEXES
+================================================================================
+- CREATE INDEX idx_estimation_headers_city ON estimation_headers(execution_city);
+- CREATE INDEX idx_estimation_headers_project_type ON estimation_headers(project_type);
+- CREATE INDEX idx_scope_items_estimation ON estimation_scope_items(estimation_id);
+- CREATE INDEX idx_labor_profiles_scope_item ON estimation_labor_profiles(scope_item_id);
+- CREATE INDEX idx_material_profiles_scope_item ON estimation_material_profiles(scope_item_id);
+- CREATE INDEX idx_equipment_profiles_scope_item ON estimation_equipment_profiles(scope_item_id);
+- CREATE INDEX idx_commercial_profiles_estimation ON estimation_commercial_profiles(estimation_id);
+- CREATE INDEX idx_risk_profiles_estimation ON estimation_risk_profiles(estimation_id);
+- CREATE INDEX idx_summary_outputs_estimation ON estimation_summary_outputs(estimation_id);
+Recommended for performance and reporting; exact index set is my suggestion.
+
+
+================================================================================
+7) MINIMUM MIGRATION PRIORITY (BEST ROI FIRST)
+================================================================================
+Phase 1:
+- Add estimate governance columns
+- Add labor burden + project-condition factors
+- Add material quote + logistics + escalation fields
+- Add contingency + risk profile
+Recommended as the fastest high-value upgrade because the sources repeatedly highlight labor, materials, logistics, and risk as the most consequential estimate drivers in Saudi/GCC projects. [5](https://cloudinary.com/documentation/client_side_uploading)[4](https://fullstackrecipes.com/recipes/neon-drizzle-setup)[6](https://www.slingacademy.com/article/route-handlers-in-next-js-14-tutorial-examples/)[2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)
+
+Phase 2:
+- Add equipment / temporary works / cashflow loading
+- Add bid-strategy scenario outputs
+Recommended as the next maturity step for stronger commercial controls. [3](https://medium.com/@riva.nouman/complete-guide-deploying-your-project-with-vercel-dashboard-and-connecting-neon-database-8df0dbfec526)[12](https://vercel.com/docs/deployments)
+
+Phase 3:
+- Add schedule-linked manpower and cost-curve forecasting
+- Add historical benchmarking / learning loop
+Recommended as the advanced project-controls layer. [2](https://stackoverflow.com/questions/79745081/how-to-load-environment-variables-in-next-js-14-app-router-with-server-and-cli)[12](https://vercel.com/docs/deployments)

@@ -5,16 +5,49 @@
  * Quantum Cube v3 API
  * OpenAPI spec version: 0.1.0
  */
+import type { CostDriver } from './costDriver';
+import type { RiskFlag } from './riskFlag';
 
 export interface EstimateResult {
+  crewSize: number;
+  baseProductivityPerCrewDay: number;
+  quantityAdjusted: number;
+  durationForecastDays: number;
+  laborHoursTotal: number;
+  manpowerPeak: number;
+  laborCostTotal: number;
+  loadedLaborRatePerPersonDay: number;
+  materialCostTotal: number;
+  equipmentCostTotal: number;
+  tempWorksCostTotal: number;
+  directCostTotal: number;
+  supervisionCostTotal: number;
+  officeCostTotal: number;
+  depreciationCostTotal: number;
+  indirectCostTotal: number;
+  complianceCostTotal: number;
+  financingCostTotal: number;
+  retentionImpact: number;
+  warrantyReserve: number;
+  subcontractCost: number;
+  contingencyTotal: number;
+  escalationTotal: number;
+  riskAllowanceTotal: number;
+  expectedTotalCost: number;
+  costPerSqm: number;
+  aggressiveBidPrice: number;
+  targetBidPrice: number;
+  protectedBidPrice: number;
+  netYieldAtTarget: number;
+  netYieldAtAggressive: number;
+  estimateConfidenceScore: number;
+  scheduleRiskScore: number;
+  costRiskScore: number;
+  recommendedContingencyPct: number;
+  topCostDrivers: CostDriver[];
+  topRiskFlags: RiskFlag[];
   daysNeeded: number;
   totalPeople: number;
-  laborCosts: number;
-  logisticsCosts: number;
-  indirectCosts: number;
-  toolsCosts: number;
-  materialsCost: number;
-  complianceCosts: number;
   totalOutflow: number;
   recommendedBid: number;
   netYield: number;

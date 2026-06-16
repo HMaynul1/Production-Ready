@@ -33,6 +33,58 @@ export interface AuthResult {
   user: UserProfile;
 }
 
+export type EstimateInputEstimateClass = typeof EstimateInputEstimateClass[keyof typeof EstimateInputEstimateClass];
+
+
+export const EstimateInputEstimateClass = {
+  conceptual: 'conceptual',
+  preliminary: 'preliminary',
+  detailed: 'detailed',
+  bid: 'bid',
+} as const;
+
+export type EstimateInputProjectType = typeof EstimateInputProjectType[keyof typeof EstimateInputProjectType];
+
+
+export const EstimateInputProjectType = {
+  residential: 'residential',
+  commercial: 'commercial',
+  industrial: 'industrial',
+  infrastructure: 'infrastructure',
+  'fit-out': 'fit-out',
+} as const;
+
+export type EstimateInputExecutionCity = typeof EstimateInputExecutionCity[keyof typeof EstimateInputExecutionCity];
+
+
+export const EstimateInputExecutionCity = {
+  Riyadh: 'Riyadh',
+  Jeddah: 'Jeddah',
+  Dammam: 'Dammam',
+  Jubail: 'Jubail',
+  Remote: 'Remote',
+} as const;
+
+export type EstimateInputClientType = typeof EstimateInputClientType[keyof typeof EstimateInputClientType];
+
+
+export const EstimateInputClientType = {
+  private: 'private',
+  public: 'public',
+  developer: 'developer',
+  internal: 'internal',
+} as const;
+
+export type EstimateInputContractType = typeof EstimateInputContractType[keyof typeof EstimateInputContractType];
+
+
+export const EstimateInputContractType = {
+  lump_sum: 'lump_sum',
+  unit_rate: 'unit_rate',
+  cost_plus: 'cost_plus',
+  GMP: 'GMP',
+} as const;
+
 export type EstimateInputWorkType = typeof EstimateInputWorkType[keyof typeof EstimateInputWorkType];
 
 
@@ -40,35 +92,170 @@ export const EstimateInputWorkType = {
   tiles: 'tiles',
   paint: 'paint',
   gypsum: 'gypsum',
+  MEP: 'MEP',
+  civil: 'civil',
+  joinery: 'joinery',
+} as const;
+
+export type EstimateInputShiftType = typeof EstimateInputShiftType[keyof typeof EstimateInputShiftType];
+
+
+export const EstimateInputShiftType = {
+  normal: 'normal',
+  split: 'split',
+  night: 'night',
+  overtime: 'overtime',
+} as const;
+
+export type EstimateInputMaterialSource = typeof EstimateInputMaterialSource[keyof typeof EstimateInputMaterialSource];
+
+
+export const EstimateInputMaterialSource = {
+  local: 'local',
+  GCC: 'GCC',
+  imported: 'imported',
 } as const;
 
 export interface EstimateInput {
+  estimateClass: EstimateInputEstimateClass;
+  projectType: EstimateInputProjectType;
+  executionCity: EstimateInputExecutionCity;
+  clientType: EstimateInputClientType;
+  contractType: EstimateInputContractType;
+  inputConfidenceScore: number;
   workType: EstimateInputWorkType;
   area: number;
-  techSalary: number;
-  laborSalary: number;
-  transport: number;
-  food: number;
-  accommodation: number;
-  tools: number;
-  supervisor: number;
-  office: number;
-  depreciation: number;
-  retention: number;
-  gov: number;
-  materialCost: number;
-  margin: number;
+  quantityWastagePct: number;
+  designComplexityScore: number;
+  importedMaterialDependencyPct: number;
+  drawingCompletenessScore: number;
+  foremanCount: number;
+  technicianCount: number;
+  helperCount: number;
+  laborerCount: number;
+  specialistCount: number;
+  baseProductivityOverride: number;
+  shiftType: EstimateInputShiftType;
+  workfaceAccessFactor: number;
+  congestionFactor: number;
+  heightFactor: number;
+  reworkFactor: number;
+  weatherHeatFactor: number;
+  phasingFactor: number;
+  occupiedFacilityFactor: number;
+  crewAvailabilityFactor: number;
+  overtimeFactor: number;
+  absenteeismFactor: number;
+  wageForemanDay: number;
+  wageTechnicianDay: number;
+  wageHelperDay: number;
+  wageLaborerDay: number;
+  wageSpecialistDay: number;
+  payrollBurdenPct: number;
+  insuranceBurdenPct: number;
+  foodCostPersonDay: number;
+  transportCostPersonDay: number;
+  accommodationCostPersonDay: number;
+  visaMobilizationBurdenPerPerson: number;
+  materialUnitRate: number;
+  materialSource: EstimateInputMaterialSource;
+  materialEscalationPct: number;
+  importCustomsPct: number;
+  freightCostTotal: number;
+  handlingCostTotal: number;
+  bulkDiscountPct: number;
+  equipmentDailyRate: number;
+  equipmentFuelDay: number;
+  equipmentOperatorDay: number;
+  equipmentDeliveryCost: number;
+  equipmentStandbyAllowance: number;
+  scaffoldingCost: number;
+  protectionMaskingCost: number;
+  tempPowerCost: number;
+  tempLightingCost: number;
+  wasteDisposalCost: number;
+  supervisorDayRate: number;
+  officeDayRate: number;
+  depreciationDayRate: number;
+  insurancePct: number;
+  bondPct: number;
+  retentionPct: number;
+  warrantyReservePct: number;
+  paymentCycleDays: number;
+  financingCostPct: number;
+  subcontractSharePct: number;
+  targetMarginPct: number;
+  minAcceptableMarginPct: number;
+  aggressiveBidAdjPct: number;
+  protectedBidAdjPct: number;
+  peakSummerExecution: boolean;
+  exposedExternalWorks: boolean;
+  indoorConditionedSpace: boolean;
+  weatherRiskScore: number;
+  sandstormRiskScore: number;
+  supplyChainRiskScore: number;
+  importDelayRiskScore: number;
+  designChangeRiskScore: number;
+  laborShortageRiskScore: number;
+  clientPaymentRiskScore: number;
+  regulatoryRiskScore: number;
+  technicalComplexityRiskScore: number;
+  contingencyPct: number;
+  globalEscalationPct: number;
+}
+
+export interface CostDriver {
+  label: string;
+  amount: number;
+  pct: number;
+}
+
+export interface RiskFlag {
+  label: string;
+  score: number;
+  description: string;
 }
 
 export interface EstimateResult {
+  crewSize: number;
+  baseProductivityPerCrewDay: number;
+  quantityAdjusted: number;
+  durationForecastDays: number;
+  laborHoursTotal: number;
+  manpowerPeak: number;
+  laborCostTotal: number;
+  loadedLaborRatePerPersonDay: number;
+  materialCostTotal: number;
+  equipmentCostTotal: number;
+  tempWorksCostTotal: number;
+  directCostTotal: number;
+  supervisionCostTotal: number;
+  officeCostTotal: number;
+  depreciationCostTotal: number;
+  indirectCostTotal: number;
+  complianceCostTotal: number;
+  financingCostTotal: number;
+  retentionImpact: number;
+  warrantyReserve: number;
+  subcontractCost: number;
+  contingencyTotal: number;
+  escalationTotal: number;
+  riskAllowanceTotal: number;
+  expectedTotalCost: number;
+  costPerSqm: number;
+  aggressiveBidPrice: number;
+  targetBidPrice: number;
+  protectedBidPrice: number;
+  netYieldAtTarget: number;
+  netYieldAtAggressive: number;
+  estimateConfidenceScore: number;
+  scheduleRiskScore: number;
+  costRiskScore: number;
+  recommendedContingencyPct: number;
+  topCostDrivers: CostDriver[];
+  topRiskFlags: RiskFlag[];
   daysNeeded: number;
   totalPeople: number;
-  laborCosts: number;
-  logisticsCosts: number;
-  indirectCosts: number;
-  toolsCosts: number;
-  materialsCost: number;
-  complianceCosts: number;
   totalOutflow: number;
   recommendedBid: number;
   netYield: number;

@@ -344,65 +344,427 @@ components:
     EstimateInput:
       type: object
       properties:
+        estimateClass:
+          type: string
+          enum: [conceptual, preliminary, detailed, bid]
+        projectType:
+          type: string
+          enum: [residential, commercial, industrial, infrastructure, fit-out]
+        executionCity:
+          type: string
+          enum: [Riyadh, Jeddah, Dammam, Jubail, Remote]
+        clientType:
+          type: string
+          enum: [private, public, developer, internal]
+        contractType:
+          type: string
+          enum: [lump_sum, unit_rate, cost_plus, GMP]
+        inputConfidenceScore:
+          type: number
         workType:
           type: string
-          enum: [tiles, paint, gypsum]
+          enum: [tiles, paint, gypsum, MEP, civil, joinery]
         area:
           type: number
-        techSalary:
+        quantityWastagePct:
           type: number
-        laborSalary:
+        designComplexityScore:
           type: number
-        transport:
+        importedMaterialDependencyPct:
           type: number
-        food:
+        drawingCompletenessScore:
           type: number
-        accommodation:
+        foremanCount:
           type: number
-        tools:
+        technicianCount:
           type: number
-        supervisor:
+        helperCount:
           type: number
-        office:
+        laborerCount:
           type: number
-        depreciation:
+        specialistCount:
           type: number
-        retention:
+        baseProductivityOverride:
           type: number
-        gov:
+        shiftType:
+          type: string
+          enum: [normal, split, night, overtime]
+        workfaceAccessFactor:
           type: number
-        materialCost:
+        congestionFactor:
           type: number
-        margin:
+        heightFactor:
           type: number
-      required: [workType, area, techSalary, laborSalary, transport, food, accommodation, tools, supervisor, office, depreciation, retention, gov, materialCost, margin]
+        reworkFactor:
+          type: number
+        weatherHeatFactor:
+          type: number
+        phasingFactor:
+          type: number
+        occupiedFacilityFactor:
+          type: number
+        crewAvailabilityFactor:
+          type: number
+        overtimeFactor:
+          type: number
+        absenteeismFactor:
+          type: number
+        wageForemanDay:
+          type: number
+        wageTechnicianDay:
+          type: number
+        wageHelperDay:
+          type: number
+        wageLaborerDay:
+          type: number
+        wageSpecialistDay:
+          type: number
+        payrollBurdenPct:
+          type: number
+        insuranceBurdenPct:
+          type: number
+        foodCostPersonDay:
+          type: number
+        transportCostPersonDay:
+          type: number
+        accommodationCostPersonDay:
+          type: number
+        visaMobilizationBurdenPerPerson:
+          type: number
+        materialUnitRate:
+          type: number
+        materialSource:
+          type: string
+          enum: [local, GCC, imported]
+        materialEscalationPct:
+          type: number
+        importCustomsPct:
+          type: number
+        freightCostTotal:
+          type: number
+        handlingCostTotal:
+          type: number
+        bulkDiscountPct:
+          type: number
+        equipmentDailyRate:
+          type: number
+        equipmentFuelDay:
+          type: number
+        equipmentOperatorDay:
+          type: number
+        equipmentDeliveryCost:
+          type: number
+        equipmentStandbyAllowance:
+          type: number
+        scaffoldingCost:
+          type: number
+        protectionMaskingCost:
+          type: number
+        tempPowerCost:
+          type: number
+        tempLightingCost:
+          type: number
+        wasteDisposalCost:
+          type: number
+        supervisorDayRate:
+          type: number
+        officeDayRate:
+          type: number
+        depreciationDayRate:
+          type: number
+        insurancePct:
+          type: number
+        bondPct:
+          type: number
+        retentionPct:
+          type: number
+        warrantyReservePct:
+          type: number
+        paymentCycleDays:
+          type: number
+        financingCostPct:
+          type: number
+        subcontractSharePct:
+          type: number
+        targetMarginPct:
+          type: number
+        minAcceptableMarginPct:
+          type: number
+        aggressiveBidAdjPct:
+          type: number
+        protectedBidAdjPct:
+          type: number
+        peakSummerExecution:
+          type: boolean
+        exposedExternalWorks:
+          type: boolean
+        indoorConditionedSpace:
+          type: boolean
+        weatherRiskScore:
+          type: number
+        sandstormRiskScore:
+          type: number
+        supplyChainRiskScore:
+          type: number
+        importDelayRiskScore:
+          type: number
+        designChangeRiskScore:
+          type: number
+        laborShortageRiskScore:
+          type: number
+        clientPaymentRiskScore:
+          type: number
+        regulatoryRiskScore:
+          type: number
+        technicalComplexityRiskScore:
+          type: number
+        contingencyPct:
+          type: number
+        globalEscalationPct:
+          type: number
+      required:
+        - estimateClass
+        - projectType
+        - executionCity
+        - clientType
+        - contractType
+        - inputConfidenceScore
+        - workType
+        - area
+        - quantityWastagePct
+        - designComplexityScore
+        - importedMaterialDependencyPct
+        - drawingCompletenessScore
+        - foremanCount
+        - technicianCount
+        - helperCount
+        - laborerCount
+        - specialistCount
+        - baseProductivityOverride
+        - shiftType
+        - workfaceAccessFactor
+        - congestionFactor
+        - heightFactor
+        - reworkFactor
+        - weatherHeatFactor
+        - phasingFactor
+        - occupiedFacilityFactor
+        - crewAvailabilityFactor
+        - overtimeFactor
+        - absenteeismFactor
+        - wageForemanDay
+        - wageTechnicianDay
+        - wageHelperDay
+        - wageLaborerDay
+        - wageSpecialistDay
+        - payrollBurdenPct
+        - insuranceBurdenPct
+        - foodCostPersonDay
+        - transportCostPersonDay
+        - accommodationCostPersonDay
+        - visaMobilizationBurdenPerPerson
+        - materialUnitRate
+        - materialSource
+        - materialEscalationPct
+        - importCustomsPct
+        - freightCostTotal
+        - handlingCostTotal
+        - bulkDiscountPct
+        - equipmentDailyRate
+        - equipmentFuelDay
+        - equipmentOperatorDay
+        - equipmentDeliveryCost
+        - equipmentStandbyAllowance
+        - scaffoldingCost
+        - protectionMaskingCost
+        - tempPowerCost
+        - tempLightingCost
+        - wasteDisposalCost
+        - supervisorDayRate
+        - officeDayRate
+        - depreciationDayRate
+        - insurancePct
+        - bondPct
+        - retentionPct
+        - warrantyReservePct
+        - paymentCycleDays
+        - financingCostPct
+        - subcontractSharePct
+        - targetMarginPct
+        - minAcceptableMarginPct
+        - aggressiveBidAdjPct
+        - protectedBidAdjPct
+        - peakSummerExecution
+        - exposedExternalWorks
+        - indoorConditionedSpace
+        - weatherRiskScore
+        - sandstormRiskScore
+        - supplyChainRiskScore
+        - importDelayRiskScore
+        - designChangeRiskScore
+        - laborShortageRiskScore
+        - clientPaymentRiskScore
+        - regulatoryRiskScore
+        - technicalComplexityRiskScore
+        - contingencyPct
+        - globalEscalationPct
+
+    CostDriver:
+      type: object
+      properties:
+        label:
+          type: string
+        amount:
+          type: number
+        pct:
+          type: number
+      required: [label, amount, pct]
+
+    RiskFlag:
+      type: object
+      properties:
+        label:
+          type: string
+        score:
+          type: number
+        description:
+          type: string
+      required: [label, score, description]
 
     EstimateResult:
       type: object
       properties:
+        crewSize:
+          type: integer
+        baseProductivityPerCrewDay:
+          type: number
+        quantityAdjusted:
+          type: number
+        durationForecastDays:
+          type: integer
+        laborHoursTotal:
+          type: number
+        manpowerPeak:
+          type: integer
+        laborCostTotal:
+          type: number
+        loadedLaborRatePerPersonDay:
+          type: number
+        materialCostTotal:
+          type: number
+        equipmentCostTotal:
+          type: number
+        tempWorksCostTotal:
+          type: number
+        directCostTotal:
+          type: number
+        supervisionCostTotal:
+          type: number
+        officeCostTotal:
+          type: number
+        depreciationCostTotal:
+          type: number
+        indirectCostTotal:
+          type: number
+        complianceCostTotal:
+          type: number
+        financingCostTotal:
+          type: number
+        retentionImpact:
+          type: number
+        warrantyReserve:
+          type: number
+        subcontractCost:
+          type: number
+        contingencyTotal:
+          type: number
+        escalationTotal:
+          type: number
+        riskAllowanceTotal:
+          type: number
+        expectedTotalCost:
+          type: number
+        costPerSqm:
+          type: number
+        aggressiveBidPrice:
+          type: number
+        targetBidPrice:
+          type: number
+        protectedBidPrice:
+          type: number
+        netYieldAtTarget:
+          type: number
+        netYieldAtAggressive:
+          type: number
+        estimateConfidenceScore:
+          type: integer
+        scheduleRiskScore:
+          type: number
+        costRiskScore:
+          type: number
+        recommendedContingencyPct:
+          type: integer
+        topCostDrivers:
+          type: array
+          items:
+            $ref: "#/components/schemas/CostDriver"
+        topRiskFlags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskFlag"
         daysNeeded:
           type: integer
         totalPeople:
           type: integer
-        laborCosts:
-          type: number
-        logisticsCosts:
-          type: number
-        indirectCosts:
-          type: number
-        toolsCosts:
-          type: number
-        materialsCost:
-          type: number
-        complianceCosts:
-          type: number
         totalOutflow:
           type: number
         recommendedBid:
           type: number
         netYield:
           type: number
-      required: [daysNeeded, totalPeople, laborCosts, logisticsCosts, indirectCosts, toolsCosts, materialsCost, complianceCosts, totalOutflow, recommendedBid, netYield]
+      required:
+        - crewSize
+        - baseProductivityPerCrewDay
+        - quantityAdjusted
+        - durationForecastDays
+        - laborHoursTotal
+        - manpowerPeak
+        - laborCostTotal
+        - loadedLaborRatePerPersonDay
+        - materialCostTotal
+        - equipmentCostTotal
+        - tempWorksCostTotal
+        - directCostTotal
+        - supervisionCostTotal
+        - officeCostTotal
+        - depreciationCostTotal
+        - indirectCostTotal
+        - complianceCostTotal
+        - financingCostTotal
+        - retentionImpact
+        - warrantyReserve
+        - subcontractCost
+        - contingencyTotal
+        - escalationTotal
+        - riskAllowanceTotal
+        - expectedTotalCost
+        - costPerSqm
+        - aggressiveBidPrice
+        - targetBidPrice
+        - protectedBidPrice
+        - netYieldAtTarget
+        - netYieldAtAggressive
+        - estimateConfidenceScore
+        - scheduleRiskScore
+        - costRiskScore
+        - recommendedContingencyPct
+        - topCostDrivers
+        - topRiskFlags
+        - daysNeeded
+        - totalPeople
+        - totalOutflow
+        - recommendedBid
+        - netYield
 
     EstimationInput:
       type: object
